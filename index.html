@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>나정원 — 이력서 · 자기소개서 · 포트폴리오</title>
-<meta name="description" content="튼튼한 기반 위에 기능을 쌓는 유니티 클라이언트 개발자 나정원의 이력서·자기소개서·포트폴리오" />
+<title>나정원 — 이력 · 포트폴리오 · 연락</title>
+<meta name="description" content="튼튼한 기반 위에 기능을 쌓는 유니티 클라이언트 개발자 나정원의 이력 · 포트폴리오 · 연락처" />
 <link rel="icon" href="data:," />
-<!-- [수강생 변경] 소개·이력 / 자기소개서 / 포트폴리오 3패널 페이지(Portfolio_Sample 디자인).
-     소개·이력·자기소개서 글은 이 파일에 그대로, 기술 스택 · 프로젝트 내용은 data/portfolio.json · data/projects/*.json에서 읽습니다.
+<!-- [수강생 변경] 소개·이력 / 포트폴리오 / 연락 3패널 페이지(Portfolio_Sample 디자인, 12-13 자기소개서 → 연락으로 바꿈).
+     소개·이력 · 연락 글은 이 파일에 그대로, 기술 스택 · 프로젝트 내용은 data/portfolio.json · data/projects/*.json에서 읽습니다.
+     오른쪽 가운데 = 프로젝트 슬롯(누르면 그 프로젝트 상세 창), 오른쪽 위 [PDF로 저장] = 슬라이드와 같은 1280×720 쪽으로 인쇄.
      슬라이드는 project.html?p=<폴더>, 상세 문서는 doc.html?p=<폴더>. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/latin-600.css" />
@@ -66,7 +67,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   display:grid;place-items:center;transition:opacity .3s}
 .edge.prev{left:18px}.edge.next{right:18px}
 .edge[hidden]{display:none}
-@media (max-width:1320px){.edge{display:none!important}}
+@media (max-width:1320px){.edge.prev{display:none!important}}
 
 /* 공통 머리 */
 .eyebrow{font-family:var(--en);font-weight:600;font-size:12px;letter-spacing:.16em;color:var(--accent-ink);
@@ -77,9 +78,25 @@ h2.title::after,.hero h1::after{content:".";color:var(--accent)}
 .sub{color:var(--muted);font-size:14px}
 
 /* ── ① 소개 ── */
-.profile{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .hero .ghost{font-family:var(--en);font-weight:800;font-size:13px;letter-spacing:.3em;color:var(--muted);margin-bottom:22px}
 .hero h1{font-size:44px;line-height:1.25;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+/* 증명사진 칸 — 사진은 images/profile.jpg (3:4). 파일이 없으면 화면에는 빈 칸 안내, PDF에서는 칸째 숨김 */
+/* 왼쪽 제목 · 역할 | 오른쪽 증명사진(186px, 3:4), 그 아래 소개 문구 */
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.hero-top h1{font-size:clamp(26px,2.2vw,36px)}
+.photo{position:relative;width:186px;aspect-ratio:3/4;border:1px solid var(--line-2);background:var(--surface);overflow:hidden;flex:none}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ph{display:none;position:absolute;inset:8px;border:1.5px dashed var(--line-2);border-radius:4px;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;text-align:center;color:var(--muted);font-size:12px;font-weight:600;line-height:1.4}
+.photo .ph svg{width:30px;height:30px;opacity:.55}
+.photo .ph small{font-family:var(--en);font-size:10px;font-weight:600;letter-spacing:.08em;opacity:.8}
+.photo.empty img{display:none}
+.photo.empty .ph{display:flex}
+.pp-page .photo.empty{display:none}
+.pp-page .hero-top:has(.photo.empty){grid-template-columns:1fr}
+.pp-page .photo{width:160px}
+.pp-page .hero-top h1{font-size:36px!important}
 .hero h1 .hl{background:linear-gradient(transparent 62%,#FFE2A8 62%)}
 .hero .role{margin-top:16px;font-size:16px;font-weight:600;color:var(--body)}
 .hero .role span{color:var(--muted);font-weight:500}
@@ -125,35 +142,68 @@ h2.title::after,.hero h1::after{content:".";color:var(--accent)}
 .evi code{font-size:12.5px;background:var(--surface);padding:0 4px}
 .evi .note{padding:10px 16px;font-size:13px;color:var(--muted)}
 
-/* ── ② 자기소개서 ── */
-.letter{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
-.letter aside{position:sticky;top:0}
-.quote{margin:22px 0 26px;padding:18px 20px;background:var(--surface);border-left:3px solid var(--accent);
-  font-size:15px;line-height:1.65;color:var(--ink);font-weight:600}
-.quote small{display:block;margin-top:8px;font-weight:500;font-size:12px;color:var(--muted)}
-.chapters{list-style:none;display:flex;flex-direction:column;gap:4px}
-.chapters button{width:100%;text-align:left;display:grid;grid-template-columns:34px 1fr;align-items:center;
-  padding:11px 12px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--muted);transition:all .2s}
-.chapters button i{font-style:normal;font-family:var(--en);font-weight:800;font-size:13px;color:var(--line-2)}
-.chapters button:hover{background:var(--surface)}
-.chapters button[aria-selected="true"]{background:var(--ink);color:#fff}
-.chapters button[aria-selected="true"] i{color:var(--accent)}
-.chapters small{display:block;font-weight:500;font-size:12px;opacity:.75}
-.page{border:1px solid var(--line);padding:38px 44px 34px;min-height:440px;position:relative;background:#fff}
-.page .num{position:absolute;top:22px;right:28px;font-family:var(--en);font-weight:800;font-size:56px;line-height:1;color:var(--surface);
-  -webkit-text-stroke:1px var(--line-2)}
-.page h3{font-size:22px;color:var(--ink);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;padding-right:80px}
-.page .kicker{font-family:var(--en);font-size:12px;letter-spacing:.14em;color:var(--accent-ink);font-weight:600;margin-bottom:22px}
-.page p{font-size:15.5px;line-height:1.9;color:var(--body)}
-.page p+p{margin-top:14px}
-.page b{color:var(--ink);background:linear-gradient(transparent 64%,#FFE2A8 64%);font-weight:700}
-.page .pager{display:flex;justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
-.page .pager button{font-size:13.5px;font-weight:600;color:var(--muted)}
-.page .pager button:hover{color:var(--ink)}
-.page .pager button[disabled]{visibility:hidden}
-.page a{color:var(--accent-ink);font-weight:600}
+/* ── ③ 연락 ── */
+.ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.ct-lead{margin-top:18px;font-size:16px;color:var(--body);max-width:420px}
+.ct-name{margin-top:26px;font-size:15px;font-weight:700;color:var(--ink)}
+.ct-name span{color:var(--muted);font-weight:500}
+.ct-cards{display:flex;flex-direction:column;gap:14px}
+.ct-card{border:1px solid var(--line);background:var(--surface);padding:18px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 18px}
+.ct-card small{grid-column:1/-1;font-family:var(--en);font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--accent-ink)}
+.ct-card .ct-main{font-family:var(--en);font-size:clamp(16px,1.55vw,22px);font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ct-card .ct-main:hover{text-decoration:underline}
+.ct-act{display:flex;gap:8px}
+.ct-act .btn{padding:8px 14px;font-size:13px}
+.ct-proj{margin-top:44px}
+.ct-list{list-style:none}
+.ct-list li{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.ct-list b{font-size:14.5px;color:var(--ink)}
+.ct-list .lk{display:flex;flex-wrap:wrap;gap:6px}
+.ct-list .lk a{font-size:12.5px;font-weight:600;text-decoration:none;color:var(--ink);padding:4px 11px;border:1px solid var(--line-2);border-radius:var(--pill)}
+.ct-list .lk a:hover{border-color:var(--ink)}
+.copied{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:8px 16px;border-radius:var(--pill);z-index:30;animation:fade .3s ease}
 .fade{animation:fade .45s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── 오른쪽 프로젝트 슬롯(예전 → 화살표 자리) — 칸 하나 = 기술 스택 칸 하나 크기(약 164×76) ──
+   슬롯은 내용 위에 떠 있음(겹칠 수 있음). 맨 위 버튼으로 슬롯 숨기기 / 열기(고른 상태는 이 브라우저에 기억). 1100px 아래: 조금 작은 카드(148×64), 900px 아래(휴대폰): 숨김 */
+.dock{position:fixed;right:20px;top:calc(50% + var(--head) / 2);transform:translateY(-50%);z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.dock .edge{position:static;margin:0}
+.dock .dock-toggle{width:auto;height:40px;margin-top:0;padding:0 14px 0 10px;border-radius:var(--pill);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.dock-toggle:hover{border-color:var(--line-2)}
+.dock-toggle svg{width:16px;height:16px;flex:none;transition:transform .35s}
+.dock.closed .dock-toggle svg{transform:rotate(180deg)}
+.dock-slots{transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .25s}
+.dock.closed .dock-slots{transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none;visibility:hidden;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .25s,visibility 0s .35s}
+.dock-slots{display:flex;flex-direction:column;gap:8px;padding:10px;background:rgb(255 255 255 / .92);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--shadow);backdrop-filter:blur(6px);max-height:calc(100dvh - var(--head) - 90px);overflow-y:auto}
+.dock-slots .lab{font-family:var(--en);font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);padding:0 2px 2px}
+.slot{position:relative;width:164px;height:76px;display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:7px 10px 7px 7px;
+  text-align:left;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,transform .2s,background .2s;flex:none}
+.slot .im{position:relative;width:56px;height:56px;overflow:hidden;background:var(--line)}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .n{position:absolute;left:3px;top:3px;z-index:1;font-family:var(--en);font-weight:800;font-size:9.5px;line-height:1;padding:3px 5px;
+  border-radius:6px;background:var(--grad);color:var(--ink)}
+.slot .tx{min-width:0}
+.slot .tx b{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;line-height:1.3;color:var(--ink);font-weight:700}
+.slot .tx span{display:block;margin-top:3px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot:hover,.slot:focus-visible{border-color:var(--line-2);background:#fff;transform:translateX(-3px)}
+.slot.on{border-color:var(--accent);background:#fff;box-shadow:inset 0 -2px 0 var(--accent)}
+.slot .tip{display:none}
+@media (max-height:720px){.slot{height:58px;grid-template-columns:44px 1fr}.slot .im{width:44px;height:44px}.slot .tx span{display:none}}
+@media (max-width:1100px) and (min-width:901px){
+  .slot{width:148px;height:64px;grid-template-columns:42px 1fr;gap:8px;padding:6px 8px 6px 6px}
+  .slot .im{width:42px;height:42px}
+  .slot .tx b{font-size:12px}
+  .slot .tx span{font-size:10.5px}
+}
+
+/* ── 오른쪽 위 [PDF로 저장] ── */
+.pdf-btn{font-size:12px;font-weight:700;padding:6px 14px;border-radius:var(--pill);background:var(--ink);color:var(--bg);transition:opacity .2s}
+.pdf-btn:hover{opacity:.85}
+.pdf-btn[disabled]{opacity:.5;cursor:progress}
+.pdf-btn .s{display:none}
+@media (max-width:620px){.pdf-btn .s{display:inline}}
 
 /* ── ③ 포트폴리오 ── */
 .pf-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
@@ -250,21 +300,18 @@ dialog[open]{animation:pop .3s ease}
   .cards{grid-template-columns:repeat(2,1fr)}
   .profile{gap:40px}
   .hero h1{font-size:38px}
+  .hero-top{gap:18px}
+  .hero-top h1{font-size:28px}
+  .photo{width:150px}
 }
 @media (max-width:900px){
   :root{--head:108px}
   .top{grid-template-columns:1fr auto;grid-template-rows:52px 56px;padding:0 16px}
   .top .toggle{grid-column:1/-1;grid-row:2;justify-self:center}
   .panel-in{padding:28px 16px 64px;justify-content:flex-start}
-  .profile,.letter{grid-template-columns:1fr;gap:34px}
-  .letter aside{position:static}
-  .chapters{flex-direction:row;overflow-x:auto;gap:6px}
-  .chapters button{grid-template-columns:auto;white-space:nowrap;padding:8px 14px;border-radius:var(--pill);border:1px solid var(--line)}
-  .chapters button i{display:none}
-  .chapters small{display:none}
-  .quote{margin:16px 0}
-  .page{padding:28px 20px 22px;min-height:0}
-  .page .num{font-size:40px;right:16px;top:18px}
+  .profile,.ct{grid-template-columns:1fr;gap:34px}
+  .dock{display:none}
+  .ct-list li{grid-template-columns:1fr;gap:6px}
   .m-grid{grid-template-columns:1fr;gap:20px}
   .hl li.img{grid-template-columns:1fr 120px}
   .edge{display:none}
@@ -274,6 +321,9 @@ dialog[open]{animation:pop .3s ease}
   body{font-size:14.5px}
   .toggle button{padding:7px 13px;font-size:13px}
   .hero h1{font-size:30px}
+  .hero-top{gap:14px}
+  .hero-top h1{font-size:24px}
+  .photo{width:110px}
   .cards{grid-template-columns:1fr}
   .stack{grid-template-columns:repeat(2,1fr)}
   .timeline li{grid-template-columns:1fr;gap:2px}
@@ -284,6 +334,9 @@ dialog[open]{animation:pop .3s ease}
   .m-hero h3{font-size:22px}
   .m-body{padding:20px 18px 6px}
   .top-links a.hide-sm{display:none}
+  .pdf-btn .l{display:none}
+  .ct-card{grid-template-columns:1fr}
+  .ct-card .ct-main{font-size:18px}
   h2.title{font-size:25px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -311,19 +364,95 @@ dialog[open]{animation:pop .3s ease}
   [data-pf-theme="dark"] .toggle .thumb{background:var(--raise);box-shadow:0 2px 8px rgb(0 0 0 / .5)}
   [data-pf-theme="dark"] .edge{background:var(--surface)}
   [data-pf-theme="dark"] .hero h1 .hl{background:linear-gradient(transparent 62%,var(--hl) 62%)}
-  [data-pf-theme="dark"] .page b{background:linear-gradient(transparent 64%,var(--hl) 64%)}
   [data-pf-theme="dark"] .btn:not(.primary):not(.accent){background:var(--surface)}
   [data-pf-theme="dark"] .btn.primary{color:var(--bg)}
   [data-pf-theme="dark"] .btn.primary:hover{background:#D8D8DE}
   [data-pf-theme="dark"] .btn.accent,[data-pf-theme="dark"] .card .no,[data-pf-theme="dark"] .m-cta a.doc{color:#fff}
   [data-pf-theme="dark"] .stack button:hover,[data-pf-theme="dark"] .stack button[aria-selected="true"],
   [data-pf-theme="dark"] .evi-tabs button[aria-selected="true"]{background:var(--raise)}
-  [data-pf-theme="dark"] .chapters button[aria-selected="true"]{color:var(--bg)}
-  [data-pf-theme="dark"] .page,[data-pf-theme="dark"] .card,[data-pf-theme="dark"] dialog{background:var(--surface)}
+  [data-pf-theme="dark"] .dock-slots{background:rgb(19 19 24 / .92)}
+  [data-pf-theme="dark"] .slot:hover,[data-pf-theme="dark"] .slot:focus-visible,[data-pf-theme="dark"] .slot.on{background:var(--raise)}
+  [data-pf-theme="dark"] .slot .n{color:#fff}
+  [data-pf-theme="dark"] .card,[data-pf-theme="dark"] dialog{background:var(--surface)}
   [data-pf-theme="dark"] .ico,[data-pf-theme="dark"] .m-close{color:#0A0A0A}
   [data-pf-theme="dark"] a.ico.github:hover{background:#0A0A0A;color:#fff}
   [data-pf-theme="dark"] .m-cta a.deck{color:var(--bg)}
   [data-pf-theme="dark"] .m-cta a.deck:hover{background:#D8D8DE}
+}
+
+/* ── PDF로 저장: 슬라이드와 같은 1280×720 쪽 (#pp) ── */
+#pp{display:none}
+.pp-page{width:1280px;height:720px;overflow:hidden;position:relative;background:#fff;color:#2B2B2B;padding:40px 64px 58px;
+  font-family:var(--ko);font-size:14px;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pp-page + .pp-page{break-before:page}
+.pp-foot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font-family:var(--en);font-size:11px;
+  letter-spacing:.12em;color:#9A9AA6;border-top:1px solid #EBEBEB;padding-top:10px}
+.pp-page .eyebrow{color:#B85F00}
+.pp-page h2.title{font-size:28px}
+.pp-page a{color:inherit;text-decoration:none}
+.pp-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:22px}
+.pp-intro .block+.block{margin-top:22px}
+.pp-intro .timeline li{padding:10px 0}
+.pp-intro .hero h1{font-size:42px}
+.pp-intro .ct-txt{margin-top:26px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.pp-intro .ct-txt b{display:inline-block;width:70px;font-family:var(--en);font-size:11px;letter-spacing:.12em;color:#6E6E6E}
+.pp-intro .stack div{padding:10px 12px}
+.pp-skills{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.pp-skill{display:grid;grid-template-columns:130px 1fr;gap:18px;border-top:2px solid #0A0A0A;padding-top:6px}
+.pp-skill > b{font-size:17px;color:#0A0A0A}
+.pp-skill ul{list-style:none;display:grid;gap:2px}
+.pp-skill li{display:grid;grid-template-columns:140px 1fr;gap:10px;font-size:12px;line-height:1.45}
+.pp-skill li i{font-style:normal;font-weight:700;color:#B85F00}
+.pp-cards{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pp-card{border:1px solid #EBEBEB}
+.pp-card .cv{position:relative;aspect-ratio:2.6/1;background:#F7F7F7;overflow:hidden}
+.pp-card .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.pp-card .cv .no{position:absolute;top:8px;left:8px;font-family:var(--en);font-weight:800;font-size:11px;background:var(--grad);padding:2px 9px;border-radius:999px;color:#0A0A0A}
+.pp-card .bd{padding:8px 12px 10px}
+.pp-card h3{font-size:16px;color:#0A0A0A}
+.pp-card p{font-size:12px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pp-card .mt{color:#6E6E6E;font-size:11.5px;margin-top:4px}
+.pp-proj .hd{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.pp-proj .hd h2{font-size:26px;color:#0A0A0A;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.pp-proj .hd .tg{font-size:13.5px;color:#2B2B2B;margin-top:2px}
+.pp-proj .hd .kd{font-size:12px;font-weight:700;background:#0A0A0A;color:#fff;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.pp-proj .gr{display:grid;grid-template-columns:400px 1fr;gap:32px;margin-top:14px}
+.pp-proj .cv{aspect-ratio:16/9;background:#F7F7F7;overflow:hidden;border:1px solid #EBEBEB}
+.pp-proj .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.pp-proj dl{display:grid;grid-template-columns:40px 1fr;gap:3px 10px;font-size:11.5px;line-height:1.45;margin-top:10px}
+.pp-proj dt{color:#6E6E6E;font-weight:600}
+.pp-proj .lk{margin-top:10px;display:grid;grid-template-columns:72px 1fr;gap:2px 10px;font-size:11px;line-height:1.45}
+.pp-proj .lk b{color:#B85F00}
+.pp-proj .lk a{font-family:var(--en);color:#2B2B2B;word-break:break-all}
+.pp-proj h4{font-family:var(--en);font-size:10.5px;letter-spacing:.14em;color:#B85F00;font-weight:600;margin-bottom:4px}
+.pp-proj .intent{font-size:12px;line-height:1.55;padding:8px 12px;background:#F7F7F7;border-left:3px solid #FF9800;margin-bottom:10px}
+.pp-proj .hl li{padding:6px 0 6px 28px}
+.pp-proj .hl li::before{top:7px;font-size:12px}
+.pp-proj .hl li.img{grid-template-columns:1fr 104px;gap:12px}
+.pp-proj .hl b{font-size:12.5px}
+.pp-proj .hl span{font-size:11.5px;line-height:1.45}
+.pp-proj code,.pp-skill code{font-size:.92em;background:#F7F7F7;padding:0 3px}
+.pp-contact .ct{margin-top:40px;grid-template-columns:.9fr 1.1fr!important;gap:56px!important}
+.pp-page .ct-card{grid-template-columns:1fr auto!important}
+.pp-page .ct-card .ct-main{font-size:19px!important}
+.pp-page .ct-card{padding:11px 18px!important;gap:2px 18px!important}
+.pp-page .ct-cards{gap:8px!important}
+.pp-page .ct-proj{margin-top:20px!important}
+.pp-contact .ct{margin-top:24px!important}
+.pp-page .stack{grid-template-columns:repeat(3,1fr)!important}
+.pp-page .timeline li{grid-template-columns:150px 1fr!important}
+.pp-page .hero h1{font-size:36px!important}
+.pp-page .panel-in,.pp-page .ct-proj{padding:0!important}
+.pp-contact .ct-list li{padding:7px 0;grid-template-columns:170px 1fr!important}
+.pp-contact .ct-list .lk a{font-size:11.5px;padding:2px 9px}
+:root.pp-show body{overflow:auto;height:auto;background:#555}
+:root.pp-show body > *:not(#pp){display:none!important}
+:root.pp-show #pp{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body > *:not(#pp){display:none!important}
+  #pp{display:block!important;padding:0!important}
 }
 </style>
 <script src="assets/theme-switch.js"></script><!-- [수강생 변경 11-24] 밝은 ↔ 다크 전환(슬라이드 · 상세 문서와 같은 기억). 첫 화면 전에 적용하려고 <head>에서 실행 -->
@@ -335,12 +464,13 @@ dialog[open]{animation:pop .3s ease}
   <nav class="toggle" role="tablist" aria-label="페이지 전환">
     <span class="thumb" aria-hidden="true"></span>
     <button role="tab" id="t-profile" aria-controls="pane-profile" data-i="0">소개 · 이력</button>
-    <button role="tab" id="t-letter" aria-controls="pane-letter" data-i="1">자기소개서</button>
-    <button role="tab" id="t-portfolio" aria-controls="pane-portfolio" data-i="2">포트폴리오</button>
+    <button role="tab" id="t-portfolio" aria-controls="pane-portfolio" data-i="1">포트폴리오</button>
+    <button role="tab" id="t-contact" aria-controls="pane-contact" data-i="2">연락</button>
   </nav>
   <div class="top-links">
     <a href="https://github.com/NaJungWon" target="_blank" rel="noopener">GitHub</a>
     <button type="button" class="theme-btn" data-pf-theme-btn><span class="l"></span><span class="s"></span></button><!-- [수강생 변경 11-24] 다크 모드 버튼(오른쪽 위, GitHub 옆) -->
+    <button type="button" class="pdf-btn" id="pdf-btn" title="소개 · 이력 · 포트폴리오 · 연락을 슬라이드와 같은 16:9 쪽으로 저장"><span class="l">PDF로 저장</span><span class="s" aria-hidden="true">PDF</span></button>
   </div>
 </header>
 
@@ -353,16 +483,25 @@ dialog[open]{animation:pop .3s ease}
         <div class="profile">
           <div class="hero">
             <p class="ghost">UNITY CLIENT DEVELOPER</p>
-            <h1><span class="hl">튼튼한 기반 위에</span><br>기능을 쌓는 개발자,<br>나정원</h1>
-            <p class="role">게임 클라이언트 개발자 <span>· 2001년생</span></p>
+            <div class="hero-top">
+              <div class="hero-txt">
+                <h1><span class="hl">튼튼한 기반 위에</span><br>기능을 쌓는 개발자,<br>나정원</h1>
+                <p class="role">게임 클라이언트 개발자 <span>· 2001년생</span></p>
+              </div>
+              <figure class="photo" id="photo">
+                <img src="images/profile.jpg" alt="나정원 증명사진" onerror="this.parentNode.classList.add('empty')">
+                <span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>증명사진<small>3 : 4</small></span>
+              </figure>
+            </div>
             <p class="lead">대학에서 2D·3D, 모바일과 PC 환경의 여러 장르를 직접 만들어보고,
               직업 훈련 과정에서는 2주가 되지 않는 짧은 개발 사이클과 WebSocket 멀티플레이,
               직접 제어하는 물리 시스템을 경험했습니다.
               전체 시스템의 기반을 먼저 다지고, AI와 대안을 비교하며 그 위에 기능을 쌓아 완성도를 높여갑니다.</p>
             <div class="contact">
               <a class="btn primary" href="mailto:njw3458@gmail.com"><small>EMAIL</small>njw3458@gmail.com</a>
+              <a class="btn" href="tel:010-6491-3458"><small>PHONE</small>010-6491-3458</a>
               <a class="btn" href="https://github.com/NaJungWon" target="_blank" rel="noopener"><small>GITHUB</small>NaJungWon</a>
-              <button class="btn accent" data-go="2">프로젝트 보기 →</button>
+              <button class="btn accent" data-go="1">프로젝트 보기 →</button>
             </div>
           </div>
 
@@ -371,7 +510,7 @@ dialog[open]{animation:pop .3s ease}
               <div class="block-h"><b>HISTORY</b><span>학력 · 교육</span></div>
               <ul class="timeline">
                 <li>
-                  <time>2026.04 – <em>진행중</em></time>
+                  <time>2026.04 – 2026.12</time>
                   <div><h3>(VR/AR 콘텐츠 개발) Unity 프로젝트 기반 메타버스 게임 개발자 양성</h3>
                     <p>디벨로켓 — 채용연계형 직업훈련 · Unity / C# / WebSocket</p></div>
                 </li>
@@ -395,22 +534,7 @@ dialog[open]{animation:pop .3s ease}
       </div>
     </section>
 
-    <!-- ② 자기소개서 -->
-    <section class="panel" id="pane-letter" role="tabpanel" aria-labelledby="t-letter">
-      <div class="panel-in">
-        <div class="letter">
-          <aside>
-            <p class="eyebrow">COVER LETTER</p>
-            <h2 class="title">자기소개서</h2>
-            <blockquote class="quote">"기반을 먼저 다지고, 그 위에 기능을 쌓는 개발자가 되고 싶습니다."<small>— 자기소개서 중에서</small></blockquote>
-            <ul class="chapters" role="tablist" aria-label="자기소개서 장" id="chapters"></ul>
-          </aside>
-          <article class="page" id="page" aria-live="polite"></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ③ 포트폴리오 -->
+    <!-- ② 포트폴리오 -->
     <section class="panel" id="pane-portfolio" role="tabpanel" aria-labelledby="t-portfolio">
       <div class="panel-in">
         <div class="pf-head">
@@ -423,14 +547,53 @@ dialog[open]{animation:pop .3s ease}
         <div class="cards" id="cards"><p class="status">프로젝트를 불러오는 중…</p></div>
       </div>
     </section>
+
+    <!-- ③ 연락 -->
+    <section class="panel" id="pane-contact" role="tabpanel" aria-labelledby="t-contact">
+      <div class="panel-in">
+        <div class="ct">
+          <div>
+            <p class="eyebrow">CONTACT</p>
+            <h2 class="title">연락</h2>
+            <p class="ct-lead">함께 일할 기회나 궁금한 점이 있으시면 편하게 연락 주세요.</p>
+            <p class="ct-name">나정원 <span>· 게임 클라이언트 개발자</span></p>
+          </div>
+          <div class="ct-cards">
+            <div class="ct-card">
+              <small>EMAIL</small>
+              <a class="ct-main" href="mailto:njw3458@gmail.com">njw3458@gmail.com</a>
+              <div class="ct-act"><a class="btn primary" href="mailto:njw3458@gmail.com">메일 쓰기</a><button type="button" class="btn" id="copy-mail" data-copy="njw3458@gmail.com" data-what="메일 주소">주소 복사</button></div>
+            </div>
+            <div class="ct-card">
+              <small>PHONE</small>
+              <a class="ct-main" href="tel:010-6491-3458">010-6491-3458</a>
+              <div class="ct-act"><a class="btn primary" href="tel:010-6491-3458">전화 걸기</a><button type="button" class="btn" data-copy="010-6491-3458" data-what="전화번호">번호 복사</button></div>
+            </div>
+            <div class="ct-card">
+              <small>GITHUB</small>
+              <a class="ct-main" href="https://github.com/NaJungWon" target="_blank" rel="noopener">github.com/NaJungWon</a>
+              <div class="ct-act"><a class="btn" href="https://github.com/NaJungWon" target="_blank" rel="noopener">열기 ↗</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="block ct-proj">
+          <div class="block-h"><b>PROJECT LINKS</b><span>프로젝트별 슬라이드 · 상세 문서 · 저장소 · 영상</span></div>
+          <ul class="ct-list" id="ct-list"><li><span class="sub">불러오는 중…</span></li></ul>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 
 <button class="edge prev" aria-label="이전 페이지">←</button>
-<button class="edge next" aria-label="다음 페이지">→</button>
+<nav class="dock" aria-label="프로젝트 바로 열기">
+  <button type="button" class="edge dock-toggle" id="dock-toggle" aria-controls="dock" aria-expanded="true" title="프로젝트 슬롯 숨기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lb">프로젝트 숨기기</span></button>
+  <div class="dock-slots" id="dock"><span class="lab">PROJECTS</span></div>
+</nav>
 <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <dialog id="modal" aria-labelledby="m-title"><div class="m-wrap" id="m-wrap"></div></dialog>
+<div id="pp" aria-hidden="true"></div>
 
 <script src="assets/strings.js"></script>
 <script src="assets/common.js"></script>
@@ -440,7 +603,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const { esc, inline: md, isUrl, t } = PF;
 
 /* ─────────── 패널 전환 ─────────── */
-const IDS = ['profile', 'letter', 'portfolio'];
+const IDS = ['profile', 'portfolio', 'contact'];
 let cur = -1;
 function go(i, push = true) {
   i = Math.max(0, Math.min(2, i));
@@ -451,7 +614,7 @@ function go(i, push = true) {
   $$('.toggle button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
   $$('.panel').forEach((p, k) => p.inert = k !== i);
   $$('.dots span').forEach((d, k) => d.classList.toggle('on', k === i));
-  $('.edge.prev').hidden = i === 0; $('.edge.next').hidden = i === 2;
+  $('.edge.prev').hidden = i === 0;
   moveThumb();
   if (push) history.replaceState(null, '', '#' + IDS[i]);
 }
@@ -464,7 +627,17 @@ function moveThumb() {
 $$('.toggle button').forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
 $$('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
 $('.edge.prev').onclick = () => go(cur - 1);
-$('.edge.next').onclick = () => go(cur + 1);
+/* 오른쪽 프로젝트 슬롯 숨기기 / 열기 (예전 → 다음 페이지 버튼 자리). 상태는 이 브라우저에만 기억 */
+function setDock(open) {
+  $('.dock').classList.toggle('closed', !open);
+  const b = $('#dock-toggle');
+  b.setAttribute('aria-expanded', String(open));
+  b.title = open ? '프로젝트 슬롯 숨기기' : '프로젝트 슬롯 열기';
+  b.querySelector('.lb').textContent = open ? '프로젝트 숨기기' : '프로젝트 보기';
+  try { localStorage.setItem('pf-dock', open ? 'open' : 'closed'); } catch { /* 저장소 막힘 */ }
+}
+$('#dock-toggle').onclick = () => setDock($('.dock').classList.contains('closed'));
+try { if (localStorage.getItem('pf-dock') === 'closed') setDock(false); } catch { /* 저장소 막힘 */ }
 $('.brand').addEventListener('click', e => { e.preventDefault(); go(0); });
 addEventListener('resize', moveThumb);
 addEventListener('hashchange', () => { const k = IDS.indexOf(location.hash.slice(1)); if (k >= 0) go(k, false); else openFromHash(); });
@@ -482,53 +655,9 @@ $('.viewport').addEventListener('touchend', e => {
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) go(cur + (dx < 0 ? 1 : -1));
 }, { passive: true });
 
-/* ─────────── 자기소개서 (자기소개서_넷마블네오.md와 같은 흐름 · 11-24 다시 씀) ─────────── */
-const LETTER = [
-  { n: '01', t: '시작', h: '중심이 있어야 한다', en: 'BEGINNING', p: [
-    '어릴 때부터 여러 장르의 게임을 즐기며, 같은 재미라도 장르와 방식에 따라 플레이 흐름이 달라진다는 점이 늘 궁금했습니다. 그 궁금증이 직접 만들어 보고 싶다는 마음으로 이어져 게임공학을 전공했고, 2D와 3D, 모바일과 PC를 오가며 여러 장르의 게임을 만들었습니다.',
-    '처음부터 구조를 중요하게 여긴 것은 아닙니다. 3학년 1학기 개인 프로젝트에서 무기 교체형 3D 액션을 만들며 애니메이션, 카메라, 캐릭터 조작을 한꺼번에 처음 시도했고, 기능이 서로 뒤엉켜 결과물이 어중간하게 끝났습니다.',
-    '그때 <b>게임에는 모든 기능이 기댈 중심이 있어야 한다</b>는 것을 배웠습니다. 그 뒤로는 기능을 만들기 전에 전체 시스템의 틀과 데이터가 흐르는 길을 먼저 정하고 시작합니다. 4학년 모바일 프로젝트에서는 데이터와 인벤토리, 가방 시스템을 처음부터 나눠 설계했습니다.',
-    '저는 이 과정을 <b>기반 다지기</b>라고 부릅니다. 기반을 먼저 다지고, 그 위에 기능을 쌓는 개발자가 되고 싶습니다.' ] },
-  { n: '02', t: '기반', h: '함께 기댈 중심을 세우다', en: 'FOUNDATION', p: [
-    '3인 팀으로 만든 졸업작품 DGS에서는 전체 구조를 정하지 않고 각자 기능 단위로 만들기 시작했습니다. Git 없이 파일을 직접 주고받았는데, 제가 취합해 다시 배포한 프로젝트 대신 이전 버전에서 작업이 이어지면서 합칠 때마다 오류가 났습니다. 무기도 각자 상속 없이 만들어 같은 수치를 부르는 이름이 모두 달랐습니다.',
-    '게임 전체 루프를 맡고 있던 제가 프로젝트를 다시 하나로 맞춰 동작하게 고쳤습니다. 남은 일정에 모두의 코드를 다시 짤 수는 없다고 판단해 무기 스크립트들이 같은 변수 이름을 쓰도록 통일했고, 게임의 가장 큰 재미라고 생각한 무기 진화와 피격 연출을 팀원들이 만든 기능 위에 직접 붙였습니다. 전시를 위한 편의 UI까지 더해, <b>교수님의 제안을 받아 대전의 행사에서 작품을 전시</b>할 수 있었습니다.',
-    '이 경험으로 협업에서 가장 먼저 맞춰야 하는 것은 기능이 아니라 <b>모두가 기댈 구조와 기준</b>이라는 것을 배웠습니다.',
-    '직업 훈련 과정의 4인 멀티플레이 프로젝트 「시장에 가면」에서는 처음으로 서버 개발자와 협업했습니다. 제가 맡은 마트 쪽이 다른 작업이 끝나야 시작할 수 있는 상황이 되자, 팀원들과 상의해 제 작업을 뒤로 미루고 막힌 회의실 쪽을 함께 맡아 지목·투표 시스템을 만들었습니다. 역할은 나눠도 결과물은 하나라는 것을 짧은 일정 안에서 다시 확인했습니다.' ] },
-  { n: '03', t: '확장', h: 'AI와 함께 다시 설계하다', en: 'EXPANSION', p: [
-    '직업 훈련 과정에서는 2주가 되지 않는 기간 안에 게임을 완성하는 주기를 반복했습니다. Git과 디자인 패턴을 익혔고, 13일 만에 혼자 2D 액션 모작을 완성했습니다. 기간이 짧을수록 핵심을 먼저 정하고 그 위에 쌓는 방식이 더 큰 힘을 발휘했습니다.',
-    '지금 만들고 있는 3D 프로젝트 PROJECT3D는 졸업작품의 문제를 스스로 측정한 데서 출발했습니다. 졸업작품은 몬스터 141마리에서 23.6 FPS까지 떨어졌고, 원인이 몬스터마다 따로 길을 찾고 물리를 검사하는 비용이라는 것을 확인했습니다. 그래서 <b>‘몬스터 1000마리’라는 기준</b>을 먼저 세우고 이동, 판정, 생성을 나눠 다시 설계했습니다.',
-    '이 과정은 AI와 함께했습니다. <b>목표는 분명하게, 방법은 AI가 넓게 상상하도록</b> 열어 두고, 대안을 여러 개 받아 비교한 뒤 고르는 것은 제가 했습니다. 규칙은 제가 읽고 디버깅할 수 있는 코드만 남긴다는 코드 수준의 것만 두었습니다. AI가 도중에 몬스터 1000마리에는 이 방식이 비싸다고 말을 바꿨을 때는 처음 세운 기준을 다시 물어 어긋난 한 부분만 찾아 고쳤습니다.',
-    '그 결과 졸업작품을 측정한 같은 PC에서 <b>몬스터 1000마리 이상일 때 평균 27.2 FPS</b>를 유지했습니다. AI가 대신 써 주는 코드보다, 사람이 문제를 정의하고 기준을 지켜 내는 일이 결과물의 품질을 좌우한다는 것을 체감했습니다.' ] },
-  { n: '04', t: '맺음', h: '경계를 넘는 개발자', en: 'NEXT', p: [
-    '앞으로 3~5년은 클라이언트 개발자로서 게임 전체의 시스템과 전투를 설계하는 일에 집중하고 싶습니다. 플레이어가 손으로 느끼는 재미는 결국 그 구조 위에서 만들어진다고 생각하기 때문입니다. 그다음으로는 많은 오브젝트가 동시에 움직여도 흔들리지 않는 최적화까지 넓히고 싶습니다.',
-    'AI가 등장하면서 클라이언트, 서버, 기획의 경계는 점점 허물어질 것이라고 생각합니다. 저는 기술을 중심에 두되, 그 위에서 기획과 리드까지 천천히 넓혀 가는 개발자가 되고 싶습니다. 어떤 자리에서든 먼저 기반을 다지고, 그 위에 기능을 쌓는 방식은 그대로 가져가겠습니다.',
-    '자세한 구현 과정과 문제 해결 경험은 <a href="#portfolio">포트폴리오</a>와 <a href="https://github.com/NaJungWon" target="_blank" rel="noopener">GitHub</a>에 정리했습니다.' ] },
-];
-let ch = 0;
-$('#chapters').innerHTML = LETTER.map((c, i) =>
-  `<li><button role="tab" data-c="${i}"><i>${c.n}</i><span>${c.t}<small>${c.h}</small></span></button></li>`).join('');
-$$('#chapters button').forEach(b => b.onclick = () => showCh(+b.dataset.c));
-function showCh(i) {
-  ch = i; const c = LETTER[i];
-  $$('#chapters button').forEach((b, k) => b.setAttribute('aria-selected', k === i));
-  $('#page').innerHTML = `<div class="fade">
-    <span class="num" aria-hidden="true">${c.n}</span>
-    <p class="kicker">${c.n} · ${c.en}</p>
-    <h3>${c.t} — ${c.h}</h3>
-    ${c.p.map(x => `<p>${x}</p>`).join('')}
-    <div class="pager">
-      <button ${i ? '' : 'disabled'} data-d="-1">← ${i ? LETTER[i - 1].n + ' ' + LETTER[i - 1].t : ''}</button>
-      ${i < LETTER.length - 1 ? `<button data-d="1">${LETTER[i + 1].n} ${LETTER[i + 1].t} →</button>`
-        : `<button data-go="2">포트폴리오 보기 →</button>`}
-    </div></div>`;
-  $$('#page [data-d]').forEach(b => b.onclick = () => showCh(ch + +b.dataset.d));
-  $$('#page [data-go]').forEach(b => b.onclick = () => go(2));
-  $('#pane-letter').scrollTop = 0;
-}
-showCh(0);
-
 /* ─────────── 포트폴리오 데이터 (data/에서 읽기) ─────────── */
 const projects = {};
+const DATA = { list: [], skills: [] };
 async function loadData() {
   try {
     await PF.loadStrings();
@@ -538,8 +667,11 @@ async function loadData() {
     const list = (await Promise.all((pf.projects || []).map(id =>
       PF.loadJSON(`data/projects/${encodeURIComponent(id)}.json`).catch(() => null)))).filter(Boolean);
     list.forEach(p => projects[p.id] = p);
-    renderEvidence(pf.skills || []);
+    DATA.list = list; DATA.skills = pf.skills || [];
+    renderEvidence(DATA.skills);
     renderCards(list);
+    renderDock(list);
+    renderContactLinks(list);
     openFromHash();
   } catch (e) {
     console.error(e);
@@ -559,7 +691,7 @@ function renderEvidence(skills) {
     const box = $('#evi ul') || $('#evi').appendChild(document.createElement('ul'));
     box.innerHTML = (skills[i].evidence || []).map(e =>
       `<li><a href="#p-${esc(e.project)}" data-open="${esc(e.project)}">${esc(projects[e.project]?.title || e.project)}</a><span>${md(e.text)}</span></li>`).join('');
-    $$('[data-open]', box).forEach(a => a.onclick = ev => { ev.preventDefault(); go(2); if (projects[a.dataset.open]) setTimeout(() => openModal(a.dataset.open), 450); });
+    $$('[data-open]', box).forEach(a => a.onclick = ev => { ev.preventDefault(); openProject(a.dataset.open); });
   };
   $$('button', tiles).forEach(b => b.onclick = () => show(+b.dataset.s));
   $('#evi .note')?.remove();
@@ -647,23 +779,124 @@ function openModal(id) {
     </div>
     <p class="m-foot">${esc(t('name.deck'))}와 ${esc(t('name.doc'))}는 새 탭에서 열립니다.</p>`;
   $('.m-close').onclick = () => $('#modal').close();
+  $$('#dock .slot').forEach(b => b.classList.toggle('on', b.dataset.id === id));
   if (!$('#modal').open) $('#modal').showModal();
   $('.m-body').scrollTop = 0;
 }
 $('#modal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$('#modal').addEventListener('close', () => $$('#dock .slot').forEach(b => b.classList.remove('on')));
+
+/* 다른 패널에서 프로젝트를 열 때: 포트폴리오 패널로 넘긴 뒤(넘어가는 0.6초 동안 기다림) 상세 창 */
+function openProject(id) {
+  if (!projects[id]) return;
+  const moving = cur !== 1;
+  go(1);
+  if ($('#modal').open) $('#modal').close();
+  setTimeout(() => openModal(id), moving ? 450 : 0);
+}
+
+/* ─────────── 오른쪽 프로젝트 슬롯 (예전 → 화살표 자리) ─────────── */
+function renderDock(list) {
+  $('#dock').insertAdjacentHTML('beforeend', list.map((p, i) => `
+    <button type="button" class="slot" data-id="${esc(p.id)}" aria-label="${esc(p.title)} 상세 보기">
+      <span class="im">${p.cover ? `<img src="${esc(PF.srcPath(p.id, p.cover))}" alt="">` : ''}<span class="n">${String(i + 1).padStart(2, '0')}</span></span>
+      <span class="tx"><b>${esc(p.title)}</b><span>${esc(kind(p))}</span></span>
+      <span class="tip">${esc(p.title)}<small>${esc(kind(p))}</small></span>
+    </button>`).join(''));
+  $$('#dock .slot').forEach(b => b.onclick = () => openProject(b.dataset.id));
+}
+
+/* ─────────── 연락: 프로젝트별 링크 ─────────── */
+function projectLinks(p) {
+  const L = p.links || {};
+  return [[t('name.deck'), PF.projectUrl(p.id), false], [t('name.doc-short'), PF.docUrl(p.id), false],
+    isUrl(L.github) && ['GitHub', L.github, true], isUrl(L.video) && [t('name.video'), L.video, true],
+    ...(L.extra || []).filter(x => isUrl(x.url)).map(x => [x.label, x.url, true])].filter(Boolean);
+}
+function renderContactLinks(list) {
+  $('#ct-list').innerHTML = list.map(p => `<li><b>${esc(p.title)}</b><span class="lk">${projectLinks(p).map(([l, u]) =>
+    `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</span></li>`).join('');
+}
+$$('[data-copy]').forEach(b => b.onclick = async e => {                       // 메일 주소 · 전화번호 복사
+  const btn = e.currentTarget, v = btn.dataset.copy;
+  try { await navigator.clipboard.writeText(v); } catch { const r = document.createRange(); r.selectNodeContents(btn.closest('.ct-card').querySelector('.ct-main')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+  const n = document.createElement('div'); n.className = 'copied'; n.textContent = `${btn.dataset.what || '내용'}을 복사했습니다`; document.body.appendChild(n); setTimeout(() => n.remove(), 1600);
+});
+
+/* ─────────── PDF로 저장: 슬라이드와 같은 1280×720 쪽 ───────────
+   소개 · 이력 → 기술 스택 근거 → 프로젝트 목록 → 프로젝트마다 한 쪽 → 연락. 내용은 화면과 같은 data/ 값 그대로.
+   화면에서 쪽을 보려면 주소에 ?pdf=1 (점검용) */
+const abs = u => isUrl(u) ? u : new URL(u, location.href).href;
+const shown = u => String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+function buildPrint() {
+  const { list, skills } = DATA;
+  const pages = [];
+  const hero = $('.hero').cloneNode(true);
+  hero.querySelector('.contact')?.remove();
+  pages.push(`<section class="pp-page"><div class="pp-intro">
+    <div>${hero.outerHTML}
+      <div class="ct-txt"><span><b>EMAIL</b>njw3458@gmail.com</span><span><b>PHONE</b>010-6491-3458</span><span><b>GITHUB</b><a href="https://github.com/NaJungWon">github.com/NaJungWon</a></span></div></div>
+    <div><div class="block"><div class="block-h"><b>HISTORY</b><span>학력 · 교육</span></div>${$('.timeline').outerHTML}</div>
+      <div class="block"><div class="block-h"><b>SKILLS</b><span>기술 스택</span></div>
+        <div class="stack">${skills.map(s => { const n = (s.evidence || []).length; return `<div><b>${esc(s.name)}</b><span>${n} PROJECT${n > 1 ? 'S' : ''}</span></div>`; }).join('')}</div></div></div>
+  </div></section>`);
+  if (skills.length) pages.push(`<section class="pp-page"><p class="eyebrow">SKILLS</p><h2 class="title">${esc(t('page.stack'))}</h2>
+    <p class="sub">${esc(t('page.stack-note'))}</p>
+    <div class="pp-skills">${skills.map(s => `<div class="pp-skill"><b>${esc(s.name)}</b><ul>${(s.evidence || []).map(e =>
+      `<li><i>${esc(projects[e.project]?.title || e.project)}</i><span>${md(e.text)}</span></li>`).join('')}</ul></div>`).join('')}</div></section>`);
+  pages.push(`<section class="pp-page"><p class="eyebrow">PORTFOLIO</p><h2 class="title">프로젝트</h2>
+    <div class="pp-cards">${list.map((p, i) => `<div class="pp-card"><div class="cv">${p.cover ? `<img src="${esc(PF.srcPath(p.id, p.cover))}" alt="">` : ''}<span class="no">${String(i + 1).padStart(2, '0')}</span></div>
+      <div class="bd"><h3>${esc(p.title)}</h3><p>${md(p.tagline)}</p><p class="mt">${esc(metaOf(p, '장르'))}${metaOf(p, '기간') ? ' · ' + esc(shortPeriod(metaOf(p, '기간'))) : ''} · ${esc(kind(p))}</p></div></div>`).join('')}</div></section>`);
+  const cap = c => typeof c === 'string' ? c : c?.text || '';
+  list.forEach((p, i) => {
+    const hl = (p.highlights || []).slice(0, 4);
+    pages.push(`<section class="pp-page pp-proj">
+      <div class="hd"><div><p class="eyebrow">PROJECT ${String(i + 1).padStart(2, '0')}</p><h2>${esc(p.title)}</h2><p class="tg">${md(p.tagline)}</p></div><span class="kd">${esc(kind(p))}</span></div>
+      <div class="gr"><div>
+          <div class="cv">${p.cover ? `<img src="${esc(PF.srcPath(p.id, p.cover))}" alt="">` : ''}</div>
+          <dl>${(p.meta || []).map(m => `<dt>${esc(m.label)}</dt><dd>${md(m.value)}</dd>`).join('')}</dl>
+          <div class="lk">${projectLinks(p).map(([l, u]) => `<b>${esc(l)}</b><a href="${esc(abs(u))}">${esc(shown(abs(u)))}</a>`).join('')}</div></div>
+        <div>${p.team?.role ? `<h4>MY ROLE · ${esc(t('name.role'))}</h4><p class="intent">${md(p.team.role)}</p>` : ''}
+          ${p.intent?.text ? `<h4>INTENT · ${esc(t('name.intent'))}</h4><p class="intent">${md(p.intent.text)}</p>` : ''}
+          ${hl.length ? `<h4>FEATURES · ${esc(t('page.features'))}</h4><ol class="hl">${hl.map(h => `<li${h.image?.src ? ' class="img"' : ''}><div><b>${md(h.title)}</b><span>${md(h.what)}</span></div>
+            ${h.image?.src ? `<span class="thumb"><img src="${esc(PF.srcPath(p.id, h.image.src))}" alt="${esc(cap(h.image.caption) || h.title)}"></span>` : ''}</li>`).join('')}</ol>` : ''}</div></div>
+    </section>`);
+  });
+  const ct = $('#pane-contact .panel-in').cloneNode(true);
+  ct.querySelectorAll('.ct-act').forEach(x => x.remove());
+  pages.push(`<section class="pp-page pp-contact">${ct.innerHTML}</section>`);
+  $('#pp').innerHTML = pages.map((h, k) => h.replace(/<\/section>$/, `<footer class="pp-foot"><span>NA JUNG WON · PORTFOLIO</span><span>${k + 1} / ${pages.length}</span></footer></section>`)).join('');
+  $$('#pp a[href]').forEach(a => { a.href = abs(a.getAttribute('href')); a.removeAttribute('target'); });
+}
+const imagesLoaded = (root, ms) => Promise.race([Promise.all([...root.querySelectorAll('img')].map(i => i.complete ? 0 :
+  new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))), new Promise(r => setTimeout(r, ms))]);
+/* 쪽마다 넘치는지(점검용): ppReport() → [{쪽, 넘친 높이}] */
+window.ppReport = () => $$('#pp .pp-page').map((pg, k) => ({ page: k + 1, over: Math.max(0, pg.scrollHeight - pg.clientHeight) })).filter(x => x.over);
+$('#pdf-btn').onclick = async e => {
+  const b = e.currentTarget, l = b.querySelector('.l'), label = l.textContent;
+  if (!DATA.list.length) return;
+  b.disabled = true; l.textContent = '준비 중…';
+  if ($('#modal').open) $('#modal').close();
+  buildPrint();
+  await imagesLoaded($('#pp'), 15000);
+  await document.fonts?.ready;
+  b.disabled = false; l.textContent = label;
+  window.print();
+};
+addEventListener('beforeprint', () => { if (!$('#pp').children.length && DATA.list.length) buildPrint(); });   // Ctrl+P로 바로 인쇄해도 같은 쪽
 /* 슬라이드 · 상세 문서에서 쓰던 주소(#p-<폴더>, #p-<폴더>-core)로 오면 포트폴리오 패널에서 그 프로젝트를 엶 */
 function openFromHash() {
   let h = location.hash; try { h = decodeURIComponent(h); } catch { /* 그대로 */ }
   const m = /^#p-(.+?)(-core)?$/.exec(h);
-  if (m && projects[m[1]]) { go(2, false); openModal(m[1]); }
+  if (m && projects[m[1]]) { go(1, false); openModal(m[1]); }
 }
 
 /* ─────────── 시작 ─────────── */
-go(/^#p-/.test(location.hash) || (!location.hash && /\/(project|doc)\.html/.test(document.referrer)) ? 2 : Math.max(0, IDS.indexOf(location.hash.slice(1))), false);   // 슬라이드 · 상세 문서의 [포트폴리오로]는 포트폴리오 패널로
+go(/^#p-/.test(location.hash) || (!location.hash && /\/(project|doc)\.html/.test(document.referrer)) ? 1 : Math.max(0, IDS.indexOf(location.hash.slice(1))), false);   // 슬라이드 · 상세 문서의 [포트폴리오로]는 포트폴리오 패널로
 document.fonts?.ready.then(moveThumb);
 addEventListener('load', moveThumb);
 if (window.ResizeObserver) new ResizeObserver(moveThumb).observe($('.toggle'));
-loadData();
+loadData().then(() => { if (new URLSearchParams(location.search).get('pdf') === '1') { buildPrint(); document.documentElement.classList.add('pp-show'); } });
 </script>
 </body>
 </html>
