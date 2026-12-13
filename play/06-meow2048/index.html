@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+<title>puzzle_project</title>
+<style>
+/* 세로 모바일 게임(기준 해상도 1080x1920 = 9:16, Canvas Scaler는 너비 기준).
+   세로로 긴 창(휴대폰)은 창을 꽉 채우고, 9:16보다 가로로 넓은 창(PC)은 높이를 꽉 채운 9:16 기둥으로 가운데 둔다.
+   (너비 기준이라 가로로 넓은 창을 꽉 채우면 위아래 UI가 잘림) */
+html,body{margin:0;height:100%;background:#111;overflow:hidden;touch-action:none}
+#unity-canvas{position:fixed;top:0;left:50%;transform:translateX(-50%);height:100%;width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));display:block;background:#314D79;outline:none}
+#ld{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(60vw,320px);color:#FFE3A3;font:600 14px/1.4 system-ui,sans-serif;letter-spacing:.24em;text-align:center}
+#bar{height:6px;background:rgba(255,255,255,.18);margin-top:12px;border-radius:3px;overflow:hidden}
+#fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFB86B,#FFE3A3)}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="ld">LOADING<div id="bar"><i id="fill"></i></div></div>
+<script>/* [포트폴리오] 브라우저가 마우스 잠금을 거절해도 Unity 오류 창을 띄우지 않음(게임은 계속) */
+  addEventListener("unhandledrejection", function (e) { var r = e.reason; if (r && /pointer ?lock/i.test(String(r.message || r))) { e.preventDefault(); e.stopImmediatePropagation(); } });
+  addEventListener("error", function (e) { if (/pointer ?lock/i.test(String(e.message))) { e.preventDefault(); e.stopImmediatePropagation(); } });</script>
+  <script>
+  var buildUrl = "Build";
+  var config = {
+    onQuit: function () { try { parent.postMessage({ pfQuit: true }, "*"); } catch (e) {} },
+    dataUrl: buildUrl + "/WebGL.data.unityweb",
+    frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb",
+    codeUrl: buildUrl + "/WebGL.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "DefaultCompany",
+    productName: "puzzle_project",
+    productVersion: "1.0",
+  };
+  var canvas = document.querySelector("#unity-canvas");
+  var script = document.createElement("script");
+  script.src = buildUrl + "/WebGL.loader.js";
+  script.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      document.getElementById("fill").style.width = (100 * p) + "%";
+    }).then(function () {
+      document.getElementById("ld").remove();
+      canvas.focus();
+    }).catch(function (m) {
+      document.getElementById("ld").textContent = "ERROR: " + m;
+    });
+  };
+  document.body.appendChild(script);
+  canvas.addEventListener("click", function () { canvas.focus(); });
+</script>
+</body>
+</html>

@@ -64,6 +64,15 @@
     PF.isUrl(p.links?.video) && link({ href: p.links.video, label: T('name.video'), kind: 'external', cls: 'btn' }),
     ...(p.links?.extra || []).filter((l) => PF.isUrl(l.url)).map((l) => link({ href: l.url, label: esc(l.label), kind: 'external', cls: 'btn' })),
   ].filter(Boolean);
+  // [수강생 변경 12-14] 제목 옆 링크 아이콘(GitHub · 쇼츠 · 유튜브 전체 영상) — 아이콘: simple-icons(CC0) · GitHub Octicons(MIT)
+  const ICO = {
+    github: { tip: 'GitHub', what: 'GitHub', svg: "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z\"/></svg>" },
+    shorts: { tip: 'Shorts', what: '쇼츠 — YouTube Shorts', svg: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z\"/></svg>" },
+    youtube: { tip: 'YouTube', what: '전체 영상 — YouTube', svg: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z\"/></svg>" },
+  };
+  const fullVideo = (p.links?.extra || []).find((l) => l.label === '전체 영상')?.url;
+  const icoRow = [['github', p.links?.github], ['shorts', p.links?.video], ['youtube', fullVideo]].filter(([, u]) => PF.isUrl(u))
+    .map(([k, u], i) => `<a class="pf-ico ${k}" style="--i:${i}" data-tip="${ICO[k].tip}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(p.title)} ${ICO[k].what} (새 탭)">${ICO[k].svg}</a>`).join('');
   const deckBtn = link({ href: deckUrl(), label: T('name.deck'), kind: 'page', cls: 'btn primary' });
   const tags = (p.tags || []).length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
 
@@ -83,7 +92,7 @@
       <main class="doc-main" id="main" tabindex="-1">
         <div class="doc-intro">
           <p class="eyebrow">${T('name.doc')}</p>
-          <h1>${esc(p.title)}</h1>
+          <div class="title-row"><h1>${esc(p.title)}</h1>${icoRow ? `<div class="pf-icos" aria-label="프로젝트 링크">${icoRow}</div>` : ''}</div>
           ${p.tagline ? `<p class="tagline">${inline(p.tagline)}</p>` : ''}
           <dl class="meta-line">${metaRows}</dl>
           ${tags}

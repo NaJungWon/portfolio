@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>게임 실행 — 나정원 포트폴리오</title>
+<link rel="icon" href="data:," />
+<script>try { if (localStorage.getItem('pf-mode') === 'day') document.documentElement.dataset.mode = 'day'; } catch (e) { /* 저장소 막힘 */ }</script>
+<!-- [수강생 변경 12-14] 웹 플레이 페이지. play.html?p=<폴더> → play/<폴더>/index.html(Unity WebGL 빌드, 각 GitHub 최신 릴리스 기준)을 실행.
+     play/config.json의 screen("16:9" 가로 · "9:16" 세로)에 맞춰 게임 화면 크기를 정하고, 나머지 공간에 스테이지 정보 · 조작법 · 웹 안내를 둠.
+     가로 게임 = 큰 화면 + 오른쪽 정보 칸, 세로 게임 = 가운데 휴대폰 틀 + 양옆 정보 칸. "maintenance"면 점검 중(연결 불가) 화면. 낮/밤은 포트폴리오 페이지와 같은 pf-mode -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5.2.5/latin-600.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5.2.5/latin-700.css" />
+<style>
+:root{
+  --bg0:#060A15; --bg1:#0D1428; --bg2:#16203D;
+  --glass:rgba(16,24,46,.66); --glass-2:rgba(24,34,62,.78); --glass-hi:rgba(40,54,92,.82);
+  --line:rgba(170,190,255,.14); --line-2:rgba(170,190,255,.30);
+  --text:#E9EDF7; --sub:#A3ADCB; --dim:#6E799B;
+  --gold:#E8C77A; --gold-2:#F7E3AC; --gold-ink:#1A1405; --gold-rgb:232,199,122; --cyan:#7FD6FF;
+  --grad:linear-gradient(135deg,#F7E3AC 0%,#E8C77A 45%,#C9963F 100%);
+  --ink:6,10,21; --bezel:#05070D;
+  --en:'Rajdhani','Pretendard',system-ui,sans-serif; --ko:'Pretendard',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --top:64px; --pad:18px;
+  color-scheme:dark;
+}
+html[data-mode="day"]{
+  --bg0:#EDF2FA; --bg1:#FFFFFF; --bg2:#E2E9F5;
+  --glass:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.88); --glass-hi:rgba(255,255,255,.98);
+  --line:rgba(40,60,110,.14); --line-2:rgba(40,60,110,.26);
+  --text:#141B33; --sub:#414C69; --dim:#5D6886;
+  --gold:#1F4FC4; --gold-2:#173C9C; --gold-rgb:31,79,196; --gold-ink:#3A1A00; --cyan:#0F6FA8;
+  --grad:linear-gradient(135deg,#FFD27A 0%,#FFAE45 45%,#F08A24 100%);
+  --ink:244,247,252; --bezel:#1A2238;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{color:var(--text);background:var(--bg0);font-family:var(--ko);font-size:15px;line-height:1.55;word-break:keep-all;overflow:hidden;
+  display:grid;grid-template-rows:var(--top) minmax(0,1fr)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* 배경: 스테이지 표지를 흐리게 + 격자 + 큰 스테이지 번호 */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(110% 80% at 70% 0%,#1D2A50 0%,transparent 55%),linear-gradient(180deg,var(--bg1),var(--bg0))}
+html[data-mode="day"] .bg{background:radial-gradient(70% 60% at 85% 0%,#FFE7B0 0%,rgba(255,231,176,0) 60%),radial-gradient(90% 70% at 0% 100%,#D3E4FF 0%,transparent 60%),linear-gradient(180deg,#F9FBFF,#E6EEF9)}
+.bg img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(40px) saturate(1.2);opacity:.22}
+html[data-mode="day"] .bg img{opacity:.16}
+.bg .grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent)}
+.bg .num{position:absolute;right:-1vw;bottom:-6vh;font-family:var(--en);font-weight:700;font-size:min(38vw,44vh);line-height:.8;letter-spacing:-.02em;color:transparent;
+  -webkit-text-stroke:1.5px rgba(var(--gold-rgb),.16)}
+
+/* 위 띠 */
+.top{display:flex;align-items:center;gap:12px;padding:0 var(--pad);border-bottom:1px solid var(--line-2);background:rgba(var(--ink),.72);backdrop-filter:blur(12px)}
+.ttl{flex:1;min-width:0}
+.ttl .stg{font-family:var(--en);font-weight:700;font-size:12.5px;letter-spacing:.34em;color:var(--gold);line-height:1.2}
+.ttl h1{font-size:19px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line-2);background:var(--glass);font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--sub);white-space:nowrap}
+.chip b{color:var(--text);letter-spacing:.06em}
+.chip svg{width:15px;height:15px;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap;
+  background:var(--glass-2);border:1px solid var(--line-2);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .2s,border-color .2s}
+.btn:hover{background:var(--glass-hi);border-color:var(--cyan)}
+.btn.gold{background:var(--grad);color:var(--gold-ink);border-color:transparent}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn svg{width:17px;height:17px}
+.btn.icon{width:38px;padding:0;justify-content:center}
+
+/* 본문: 가로 게임 = [게임 | 정보], 세로 게임 = [정보 | 휴대폰 | 조작] */
+main{min-height:0;display:grid;gap:var(--pad);padding:var(--pad);
+  --avail-h:calc(100dvh - var(--top) - var(--pad) * 2)}
+/* 가로(16:9) 게임: 기본 1280×720, 왼쪽 = 조작법 · 오른쪽 = 스테이지 정보 */
+body.ls main{grid-template-columns:minmax(210px,1fr) auto minmax(210px,1fr);justify-content:center;
+  --game-w:min(1280px,calc(100vw - var(--pad) * 4 - 420px),calc(var(--avail-h) * 16 / 9))}
+body.ls .stage{width:var(--game-w)}
+body.ls .side{max-width:340px;width:100%}
+body.ls .side.l{justify-self:end}
+body.pt main{grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);--phone-w:min(calc((var(--avail-h) - 28px) * 9 / 16 + 28px),48vw)}
+
+.stage{position:relative;min-width:0;min-height:0;container-type:size;display:grid;place-items:center}
+body.pt .stage{width:var(--phone-w)}
+.screen{position:relative;width:min(100cqw,100cqh * var(--ar));aspect-ratio:var(--ar);background:#000;overflow:hidden}
+body.ls .screen{border:1px solid var(--line-2);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 6px rgba(var(--gold-rgb),.06)}
+/* 세로 게임: 휴대폰 틀 */
+body.pt .screen{width:min(100cqw - 28px,(100cqh - 28px) * var(--ar));border-radius:26px;outline:14px solid var(--bezel);outline-offset:0;
+  box-shadow:0 0 0 15px rgba(var(--gold-rgb),.35),0 40px 90px rgba(0,0,0,.5)}
+body.pt .screen::before{content:"";position:absolute;z-index:3;left:50%;top:8px;width:28%;height:18px;transform:translateX(-50%);border-radius:0 0 12px 12px;background:var(--bezel);pointer-events:none;top:0}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.cn{position:absolute;z-index:4;width:22px;height:22px;border:2px solid var(--gold);pointer-events:none}
+.cn.a{left:-9px;top:-9px;border-right:0;border-bottom:0}.cn.b{right:-9px;top:-9px;border-left:0;border-bottom:0}
+.cn.c{left:-9px;bottom:-9px;border-right:0;border-top:0}.cn.d{right:-9px;bottom:-9px;border-left:0;border-top:0}
+body.pt .cn{display:none}
+.stage:fullscreen{background:#000;padding:0}
+.stage:fullscreen .screen{border:0;box-shadow:none}
+
+/* 화면 위 상태(불러오는 중 · 준비 중 · 점검 중) */
+.state{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:24px;color:#E9EDF7;overflow:hidden;
+  background:radial-gradient(60% 60% at 50% 50%,rgba(40,54,92,.55),transparent),#05080F}
+.state .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.4);transform:scale(1.08)}
+.state>div{position:relative}
+.state b{display:block;font-family:var(--en);font-size:clamp(24px,4.4cqw,52px);font-weight:700;letter-spacing:.24em}
+body.pt .state b{font-size:clamp(20px,9cqw,34px);letter-spacing:.16em}
+.state p{color:#B7C0DA;margin-top:8px;font-size:14px}
+.state .btn{margin-top:20px}
+.state.load b{color:#E8C77A}
+.state .bar{width:min(320px,70cqw);height:4px;margin:18px auto 0;background:rgba(255,255,255,.12);overflow:hidden}
+.state .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#7FD6FF,#E8C77A);animation:scan 1.2s ease-in-out infinite}
+@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.state.maint{background:radial-gradient(60% 60% at 50% 50%,rgba(140,10,28,.4),transparent),#0A0306}
+.state.maint b{display:inline-block;color:#fff;padding:4px 22px;border:2px solid #FF4D5E;background:rgba(120,8,22,.55);box-shadow:0 0 30px rgba(255,60,80,.5);
+  text-shadow:3px 0 rgba(255,40,60,.85),-3px 0 rgba(80,200,255,.6);animation:jitter 2.4s infinite steps(1)}
+.state.maint .code{font-family:var(--en);font-weight:700;letter-spacing:.24em;color:#FF9AA4;margin-top:14px}
+.state.maint svg{width:52px;height:52px;margin:0 auto 10px;color:#FF4D5E;filter:drop-shadow(0 0 12px rgba(255,60,80,.9))}
+.state.maint::before{content:"";position:absolute;inset:-50%;opacity:.16;pointer-events:none;
+  background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px),repeating-radial-gradient(circle at 71% 64%,#fff 0 1px,transparent 1px 4px);animation:noise .25s steps(3) infinite}
+.state.maint .tape{position:absolute;left:-10%;right:-10%;top:16%;height:32px;transform:rotate(-4deg);font-family:var(--en);font-weight:700;letter-spacing:.4em;line-height:32px;color:#fff;
+  background:repeating-linear-gradient(-45deg,#C8142A 0 18px,#2A0309 18px 36px);opacity:.9}
+.state.maint .tape span{background:#C8142A;padding:0 18px}
+@keyframes noise{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-4%)}}
+@keyframes jitter{0%,100%{transform:none;opacity:1}88%{transform:translate(3px,-1px);opacity:.75}91%{transform:translate(-4px,1px)}94%{transform:none;opacity:1}}
+
+/* 정보 칸 */
+.side{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+body.pt .side.l{align-items:stretch}
+.card{position:relative;padding:14px 16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;width:16px;height:16px;border-left:2px solid var(--gold);border-top:2px solid var(--gold)}
+.card h2{display:flex;align-items:center;gap:8px;font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--gold);margin-bottom:10px}
+.card h2 small{font-family:var(--ko);font-size:12px;letter-spacing:.04em;color:var(--sub);font-weight:600}
+.card h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--gold-rgb),.45),transparent)}
+.info .thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line-2);margin-bottom:10px;background:var(--bg2)}
+.info .tag{font-size:14px;color:var(--text);font-weight:600;line-height:1.5}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:10px;font-size:13px}
+.info dt{color:var(--dim);font-weight:700}
+.info dd{color:var(--sub)}
+.keys{list-style:none;display:grid;gap:8px}
+.keys li{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:10px;align-items:start;font-size:13.5px;line-height:1.45}
+.keys .k{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--text);
+  background:linear-gradient(180deg,var(--glass-hi),var(--glass-2));border:1px solid var(--line-2);border-bottom-width:3px;border-radius:6px;white-space:nowrap}
+kbd.w{font-family:var(--ko);font-size:12px;font-weight:700}
+.keys .sep{color:var(--dim);font-size:12px}
+.keys .d{color:var(--sub);padding-top:3px}
+.side>*{container-type:inline-size}
+@container (max-width:250px){
+  .keys li{grid-template-columns:1fr;gap:3px}
+  .keys .d{padding-top:0}
+  .card h2 small{display:none}
+}
+.notes{list-style:none;display:grid;gap:6px;font-size:13px;color:var(--sub)}
+.notes li{position:relative;padding-left:16px}
+.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{flex:1 1 auto;justify-content:center}
+
+/* 가로 게임인데 창이 좁으면(정보 칸 때문에 게임이 작아짐): 게임을 꽉 채우고 정보 칸은 아래로 */
+@media (max-width:1200px) and (min-width:901px){
+  body.ls{display:block;overflow:auto}
+  body.ls .top{position:sticky;top:0;z-index:5;height:var(--top)}
+  body.ls main{display:block}
+  body.ls .side.l{display:none}
+  body.ls .side{max-width:none}
+  body.ls .stage{width:auto;height:min(calc(100dvh - var(--top) - var(--pad) * 2),calc((100vw - var(--pad) * 2) * 9 / 16));margin-bottom:var(--pad)}
+  body.ls .side.r{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;overflow:visible}
+}
+@media (max-width:900px){
+  body{overflow:auto;display:block}
+  .top{position:sticky;top:0;z-index:5;height:auto;min-height:var(--top);flex-wrap:wrap;padding:10px 12px;gap:8px}
+  .ttl{order:-1;flex-basis:100%}
+  .top .chip{display:none}
+  main,body.ls main,body.pt main{display:flex;flex-direction:column;padding:12px;gap:12px}
+  body.ls .side.l{display:none}
+  .stage{container-type:inline-size;width:100%!important}
+  body.ls .screen{width:100%}
+  body.pt .screen{width:min(calc(100% - 28px),calc((80vh - 28px) * 9 / 16))}
+  body.pt .stage{padding:16px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="ls">
+<div class="bg" aria-hidden="true"><img id="bg-img" alt="" hidden><i class="grid"></i><span class="num" id="bg-num"></span></div>
+<header class="top">
+  <a class="btn" id="back" href="index.html#portfolio">← 아카이브로</a>
+  <div class="ttl"><p class="stg" id="stg">WEB PLAY</p><h1 id="ttl">게임 실행</h1></div>
+  <span class="chip" id="chip-ar" hidden></span>
+  <span class="chip" id="chip-rel" hidden></span>
+  <button type="button" class="btn" id="re" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>다시 시작</button>
+  <button type="button" class="btn gold" id="fs" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>전체 화면</button>
+  <button type="button" class="btn icon" id="mode" title="낮 / 밤 바꾸기"></button>
+</header>
+<main>
+  <aside class="side l" id="side-l"></aside>
+  <div class="stage" id="stage">
+    <div class="screen" id="screen">
+      <iframe id="game" title="게임 화면" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
+      <div class="state load" id="state"><div><b>CONNECTING…</b><p>게임 서버에 접속하는 중입니다.</p><div class="bar"><i></i></div></div></div>
+      <i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>
+    </div>
+  </div>
+  <aside class="side r" id="side-r"></aside>
+</main>
+
+<script src="assets/strings.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s);
+  const esc = PF.esc;
+  const id = new URLSearchParams(location.search).get('p') || '';
+  const state = $('#state'), game = $('#game');
+  const show = (cls, html) => { state.className = 'state ' + cls; state.innerHTML = html; state.hidden = false; };
+
+  /* 낮 / 밤 (포트폴리오 페이지와 같은 저장 값) */
+  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>';
+  const paintMode = () => { const day = document.documentElement.dataset.mode === 'day'; $('#mode').innerHTML = day ? SUN : MOON; $('#mode').setAttribute('aria-label', day ? '밤으로 바꾸기' : '낮으로 바꾸기'); };
+  $('#mode').onclick = () => {
+    const day = document.documentElement.dataset.mode !== 'day';
+    if (day) document.documentElement.dataset.mode = 'day'; else delete document.documentElement.dataset.mode;
+    try { localStorage.setItem('pf-mode', day ? 'day' : 'night'); } catch { /* 저장소 막힘 */ }
+    paintMode();
+  };
+  paintMode();
+
+  $('#back').href = id ? `index.html#p-${encodeURIComponent(id)}` : 'index.html#portfolio';
+  /* 게임 안의 [게임 종료](Application.Quit) → 게임 페이지가 onQuit으로 알려 줌(play/<폴더>/index.html).
+     웹에서는 프로그램을 끌 수 없어 화면만 멈추므로: 새 창(탭)으로 열었으면 그 창을 닫고, 아니면 아카이브의 이 스테이지로 돌아감 */
+  addEventListener('message', e => {
+    if (e.source !== game.contentWindow || !e.data || !e.data.pfQuit) return;
+    game.hidden = true; game.removeAttribute('src');
+    const back = $('#back').href;
+    show('none', `<div><b>GAME END</b><p>게임을 종료했습니다. 아카이브로 돌아갑니다…</p><a class="btn" href="${esc(back)}">아카이브로 돌아가기</a></div>`);
+    if (history.length <= 1 || window.opener) { window.close(); setTimeout(() => location.replace(back), 400); }   // 닫히지 않으면(브라우저가 막음) 아카이브로
+    else setTimeout(() => { location.href = back; }, 700);
+  });
+  let list = [], p = null, cfg = {};
+  try {
+    [p, cfg, list] = await Promise.all([
+      PF.loadJSON(`data/projects/${encodeURIComponent(id)}.json`).catch(() => null),
+      PF.loadJSON('play/config.json').catch(() => ({})),
+      PF.loadJSON('data/portfolio.json').then(x => x.projects || []).catch(() => []),
+    ]);
+  } catch { /* 아래에서 처리 */ }
+  if (!p) { $('#side-r').hidden = true; show('none', '<div><b>NOT FOUND</b><p>스테이지를 찾지 못했습니다.</p><a class="btn" href="index.html#portfolio">아카이브로 돌아가기</a></div>'); return; }
+
+  const raw = cfg[id];
+  const c = raw && typeof raw === 'object' ? raw : {};
+  const maint = raw === 'maintenance';
+  const ar = /^(\d+):(\d+)$/.exec(c.screen || '16:9') || [, 16, 9];
+  const portrait = +ar[1] < +ar[2];
+  document.body.className = portrait ? 'pt' : 'ls';
+  document.documentElement.style.setProperty('--ar', `${ar[1]} / ${ar[2]}`);
+
+  const k = list.indexOf(id);
+  const no = k >= 0 ? String(list.length - k).padStart(2, '0') : '';   // STAGE 번호 = 만든 순서(목록 역순, 아카이브와 같음)
+  $('#stg').textContent = `${no ? 'STAGE ' + no + ' · ' : ''}WEB PLAY`;
+  $('#ttl').textContent = p.title;
+  $('#bg-num').textContent = no;
+  document.title = `${p.title} — 게임 실행`;
+  game.title = `${p.title} 게임 화면`;
+  const cover = p.cover ? PF.srcPath(p.id, p.cover) : '';
+  if (cover) { $('#bg-img').src = cover; $('#bg-img').hidden = false; }
+  const SCREEN_ICON = portrait
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/></svg>';
+  $('#chip-ar').innerHTML = `${SCREEN_ICON}<b>${ar[1]}:${ar[2]}</b>${portrait ? 'PORTRAIT' : 'LANDSCAPE'}`;
+  $('#chip-ar').hidden = false;
+  if (c.release) { $('#chip-rel').innerHTML = `RELEASE <b>${esc(c.release)}</b>`; $('#chip-rel').hidden = false; }
+
+  /* 정보 칸 */
+  const meta = label => (p.meta || []).find(m => m.label === label)?.value || '';
+  const keyHtml = s => String(s).split(' / ').map(g => g.split(' · ').map(t => `<kbd${/[가-힣]/.test(t) ? ' class="w"' : ''}>${esc(t)}</kbd>`).join('<span class="sep">·</span>')).join('<span class="sep">/</span>');
+  const video = (p.links?.extra || []).find(x => x.label === '전체 영상')?.url || p.links?.video;
+  const infoCard = `<section class="card info"><h2>STAGE INFO <small>스테이지 정보</small></h2>
+      ${cover ? `<img class="thumb" src="${esc(cover)}" alt="">` : ''}
+      ${p.tagline ? `<p class="tag">${PF.inline(p.tagline)}</p>` : ''}
+      <dl>${['장르', '인원', '환경'].map(l => meta(l) ? `<dt>${l}</dt><dd>${esc(meta(l))}</dd>` : '').join('')}</dl></section>`;
+  const keysCard = (c.controls || []).length ? `<section class="card"><h2>CONTROLS <small>조작법</small></h2>
+      <ul class="keys">${c.controls.map(([key, d]) => `<li><span class="k">${keyHtml(key)}</span><span class="d">${esc(d)}</span></li>`).join('')}</ul></section>` : '';
+  const notesCard = `<section class="card"><h2>WEB NOTE <small>웹에서 실행</small></h2>
+      <ul class="notes">${[...(c.notes || []), '게임 화면을 한 번 누르면 키보드 · 마우스 입력이 게임으로 들어갑니다.', '처음 실행은 내려받는 데 시간이 걸릴 수 있습니다. 두 번째부터는 빨라집니다.'].map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>`;
+  const actCard = `<section class="card"><h2>LINKS <small>더 보기</small></h2><div class="acts">
+      <a class="btn" href="doc.html?p=${encodeURIComponent(id)}">상세 문서</a>
+      <a class="btn" href="project.html?p=${encodeURIComponent(id)}">슬라이드</a>
+      ${PF.isUrl(video) ? `<a class="btn" href="${esc(video)}" target="_blank" rel="noopener">플레이 영상 ↗</a>` : ''}</div></section>`;
+  if (portrait) { $('#side-l').innerHTML = infoCard + notesCard; $('#side-r').innerHTML = keysCard + actCard; }
+  else if (matchMedia('(max-width:1200px)').matches) { $('#side-r').innerHTML = keysCard + infoCard + notesCard + actCard; }
+  else { $('#side-l').innerHTML = keysCard; $('#side-r').innerHTML = infoCard + notesCard + actCard; }
+
+  const coverBg = cover ? `<img class="cv" src="${esc(cover)}" alt="">` : '';
+  if (maint) {
+    show('maint', `<div class="tape"><span>LOCKED · ERROR · 점검 중</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5" stroke-linecap="round"/></svg>
+      <b>STAGE LOCKED</b><p class="code">ERROR 503 · SERVER MAINTENANCE</p><p>서버 오류로 점검 중인 스테이지라 입장할 수 없습니다.</p>
+      ${PF.isUrl(video) ? `<a class="btn gold" href="${esc(video)}" target="_blank" rel="noopener">플레이 영상으로 보기 ↗</a>` : ''}</div>`);
+    return;
+  }
+  let src = PF.isUrl(c.url) ? c.url : `play/${encodeURIComponent(id)}/index.html`;
+  if (!PF.isUrl(c.url)) {
+    let ok = false;
+    try { ok = (await fetch(src, { method: 'HEAD', cache: 'no-store' })).ok; } catch { /* 없음 */ }
+    if (!ok) { show('none', `${coverBg}<div><b>COMING SOON</b><p>웹 빌드를 준비하고 있습니다.</p><a class="btn" href="${esc($('#back').href)}">아카이브로 돌아가기</a></div>`); return; }
+  }
+  const loading = msg => show('load', `${coverBg}<div><b>${msg}</b><p>${esc(p.title)} · 게임 서버에 접속하는 중입니다.</p><div class="bar"><i></i></div></div>`);
+  const start = () => { loading('CONNECTING…'); game.addEventListener('load', () => { state.hidden = true; game.focus(); }, { once: true }); game.src = src; };
+  game.hidden = false;
+  start();
+  $('#re').disabled = false; $('#fs').disabled = false;
+  $('#re').onclick = () => { game.src = 'about:blank'; setTimeout(start, 50); };
+  $('#fs').onclick = () => { const s = $('#stage'); (s.requestFullscreen || s.webkitRequestFullscreen)?.call(s); };
+})();
+</script>
+</body>
+</html>

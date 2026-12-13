@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+<title>bluesea</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+/* 세로 모바일 게임(9:16 · UI 기준 1080x1920): 캔버스는 창을 꽉 채우고, 레터박스는 이 빌드를 싣는 페이지가 맡음 */
+#unity-canvas{width:100%;height:100%;display:block;background:#000;outline:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+#ld{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(60vw,420px);color:#E8C77A;font:600 14px/1.4 system-ui,sans-serif;letter-spacing:.24em;text-align:center}
+#bar{height:6px;background:rgba(255,255,255,.12);margin-top:12px}
+#fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#7FD6FF,#E8C77A)}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="ld">LOADING<div id="bar"><i id="fill"></i></div></div>
+<script>/* [포트폴리오] 브라우저가 마우스 잠금을 거절해도 Unity 오류 창을 띄우지 않음(게임은 계속) */
+  addEventListener("unhandledrejection", function (e) { var r = e.reason; if (r && /pointer ?lock/i.test(String(r.message || r))) { e.preventDefault(); e.stopImmediatePropagation(); } });
+  addEventListener("error", function (e) { if (/pointer ?lock/i.test(String(e.message))) { e.preventDefault(); e.stopImmediatePropagation(); } });</script>
+  <script>
+  var buildUrl = "Build";
+  var config = {
+    onQuit: function () { try { parent.postMessage({ pfQuit: true }, "*"); } catch (e) {} },
+    dataUrl: buildUrl + "/WebGL.data.unityweb",
+    frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb",
+    codeUrl: buildUrl + "/WebGL.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "company",
+    productName: "bluesea",
+    productVersion: "1.0",
+  };
+  var canvas = document.querySelector("#unity-canvas");
+  var script = document.createElement("script");
+  script.src = buildUrl + "/WebGL.loader.js";
+  script.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      document.getElementById("fill").style.width = (100 * p) + "%";
+    }).then(function () {
+      document.getElementById("ld").remove();
+      canvas.focus();
+    }).catch(function (m) {
+      document.getElementById("ld").textContent = "ERROR: " + m;
+    });
+  };
+  document.body.appendChild(script);
+  canvas.addEventListener("click", function () { canvas.focus(); });
+</script>
+</body>
+</html>
