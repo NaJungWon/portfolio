@@ -297,29 +297,53 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
 .ct-list .lk a:hover{border-color:var(--cyan);color:var(--cyan-2)}
 .copied{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:var(--grad);color:var(--gold-ink);font-size:13px;font-weight:700;padding:8px 18px;border-radius:999px;z-index:70;animation:fadein .3s ease}
 
-/* ── 오른쪽 파티 슬롯(프로젝트 바로가기, 숫자키 1~6) ── */
-.dock{position:fixed;right:18px;top:calc(50% + var(--head) / 2);transform:translateY(-50%);z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.dock-toggle{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border:1px solid var(--line-2);background:rgba(10,16,32,.8);border-radius:999px;
-  font-size:12.5px;font-weight:700;white-space:nowrap;transition:all .2s}
-.dock-toggle:hover{border-color:var(--gold)}
-.dock-toggle svg{width:15px;height:15px;transition:transform .35s}
-.dock.closed .dock-toggle svg{transform:rotate(180deg)}
-.dock-slots{display:flex;flex-direction:column;gap:7px;padding:10px;background:rgba(10,16,32,.78);border:1px solid var(--line);backdrop-filter:blur(10px);
-  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
-  max-height:calc(100dvh - var(--head) - 90px);overflow-y:auto;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .25s}
-.dock.closed .dock-slots{transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none;visibility:hidden;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .25s,visibility 0s .35s}
-.dock-slots .lab{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--gold);padding:0 2px 2px}
-.slot{position:relative;width:170px;height:62px;display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:center;padding:5px 10px 5px 5px;text-align:left;
-  background:rgba(22,32,61,.7);border:1px solid var(--line);transition:all .2s;flex:none;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
-.slot .im{position:relative;width:50px;height:50px;overflow:hidden;background:var(--bg2)}
-.slot img{width:100%;height:100%;object-fit:cover}
-.slot .n{position:absolute;left:0;bottom:0;font-family:var(--en);font-weight:700;font-size:12px;line-height:1;padding:2px 5px;background:var(--grad);color:var(--gold-ink)}
-.slot .tx{min-width:0}
-.slot .tx b{display:block;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slot .tx span{display:block;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slot:hover,.slot:focus-visible{border-color:var(--line-2);transform:translateX(-3px)}
-.slot.on{border-color:var(--gold);background:var(--glass-hi)}
-@media (max-height:720px){.slot{height:50px;grid-template-columns:40px 1fr}.slot .im{width:40px;height:40px}.slot .tx span{display:none}}
+/* ── 오른쪽 가운데 원형 메뉴: 가운데 버튼을 누르면 프로젝트 6개가 왼쪽 반원으로 펼쳐짐(숫자키 1~6) ── */
+.ring{position:fixed;right:34px;top:calc(50% + var(--head) / 2);z-index:12;width:0;height:0}
+.ring::before{content:"";position:absolute;left:-560px;top:-420px;width:1120px;height:840px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(6,10,21,.96),rgba(6,10,21,.9) 62%,transparent);opacity:0;transform:scale(.4);transform-origin:50% 50%;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.ring.open::before{opacity:1;transform:none}
+.ring-btn{position:absolute;left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;z-index:3;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 35%,#24345F,#0B1226 70%);border:2px solid var(--gold);color:var(--gold-2);
+  box-shadow:0 0 0 6px rgba(232,199,122,.12),0 0 28px rgba(232,199,122,.28),inset 0 0 18px rgba(127,214,255,.18);transition:transform .3s,box-shadow .3s}
+.ring-btn::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(232,199,122,.35);animation:pulse 2.4s ease-out infinite}
+.ring.open .ring-btn::after{animation:none;opacity:0}
+.ring-btn:hover{transform:scale(1.06);box-shadow:0 0 0 7px rgba(232,199,122,.18),0 0 36px rgba(232,199,122,.4),inset 0 0 18px rgba(127,214,255,.22)}
+.ring-btn svg{width:26px;height:26px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ring.open .ring-btn svg{transform:rotate(135deg)}
+.ring-btn .lb{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--en);font-size:11.5px;font-weight:700;
+  letter-spacing:.2em;color:var(--gold)}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.ring-orbit{position:absolute;left:calc(var(--R,280px) * -1);top:calc(var(--R,280px) * -1);width:calc(var(--R,280px) * 2);height:calc(var(--R,280px) * 2);
+  border-radius:50%;border:3px dashed #E8C77A;box-shadow:0 0 18px rgba(232,199,122,.15),inset 0 0 18px rgba(232,199,122,.1);pointer-events:none;opacity:0;transform:scale(.25) rotate(-60deg);
+  transition:opacity .35s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ring-orbit.in{--R:58px;border:1px solid rgba(127,214,255,.35)}
+.ring.open .ring-orbit{opacity:1;transform:none}
+.ring.open .ring-orbit:not(.in){animation:spin 60s linear infinite .7s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring-items{position:absolute;left:0;top:0;z-index:2}
+/* 카드 하나 = 테두리(검정) · 왼쪽 이미지 원(노랑) · 오른쪽 위 STAGE n(초록) · 그 아래 제목 + 짧은 설명(파랑). 카드 오른쪽 끝이 호(--x, --y)에 닿음 */
+.ring .slot{position:absolute;left:0;top:0;width:270px;height:68px;margin:-34px 0 0 -135px;display:flex;align-items:center;gap:12px;padding:0 16px 0 0;text-align:left;
+  background:rgba(10,16,32,.5);border:2px solid var(--line-2);border-radius:40px 14px 14px 40px;box-shadow:0 8px 24px rgba(0,0,0,.5);
+  transform-origin:50% 50%;transform:translate(0,0) scale(.25);opacity:0;pointer-events:none;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1.1),opacity .3s,border-color .2s,background .2s;transition-delay:calc(var(--k) * 40ms)}
+.ring.open .slot{transform:translate(var(--x),var(--y)) scale(1);opacity:1;pointer-events:auto}
+.ring.open .slot:hover,.ring.open .slot:focus-visible{transform:translate(calc(var(--x) - 6px),var(--y)) scale(1);border-color:var(--gold);background:rgba(24,34,62,.96)}
+.ring .slot.on{border-color:var(--gold)}
+.ring .slot .im{position:relative;flex:none;width:78px;height:78px;margin-left:-8px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);
+  background:var(--bg2);box-shadow:0 0 0 3px rgba(6,10,21,.9),0 6px 18px rgba(0,0,0,.5)}
+.ring .slot img{width:100%;height:100%;object-fit:cover}
+.ring .slot .tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ring .slot .stg{font-family:var(--en);font-weight:700;font-size:11.5px;letter-spacing:.2em;line-height:1;padding:3px 12px 3px 9px;color:var(--gold-ink);background:var(--grad);
+  clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.ring .slot .top{display:flex;align-items:center;gap:6px;max-width:100%}
+.ring .slot .pt{display:inline-flex;align-items:center;gap:4px;height:17px;padding:0 6px 0 4px;font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.06em;
+  line-height:1;white-space:nowrap;color:var(--cyan-2);background:rgba(127,214,255,.1);border:1px solid rgba(127,214,255,.45);border-radius:4px}
+.ring .slot .pt .ic{display:inline-flex}
+.ring .slot .pt svg{width:10px;height:10px;margin-right:-1px}
+.ring .slot .pt.party{color:#FFB4A8;background:rgba(255,120,100,.12);border-color:rgba(255,140,120,.55)}
+.ring .slot .tx b{display:block;max-width:100%;font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ring .slot .ds{display:block;max-width:100%;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 
 /* ── 타이틀 화면(세션마다 처음 한 번) ── */
 .title-screen{position:fixed;inset:0;z-index:80;display:grid;place-items:center;cursor:pointer;background:radial-gradient(80% 70% at 50% 40%,#1D2A52,var(--bg0) 70%);transition:opacity .6s,visibility 0s .6s}
@@ -341,8 +365,6 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
 }
 @media (max-width:1100px){
   .res small{display:none}
-  .slot{width:148px;height:56px;grid-template-columns:44px 1fr}
-  .slot .im{width:44px;height:44px}
 }
 @media (max-width:900px){
   :root{--head:116px}
@@ -360,7 +382,7 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
   .mail{grid-template-columns:1fr}
   .ct-list li{grid-template-columns:24px 1fr}
   .ct-list .lk{grid-column:1/-1}
-  .dock,.hint{display:none}
+  .ring,.hint{display:none}
   dialog{height:calc(100dvh - 24px);width:calc(100vw - 24px)}
   .bf{grid-template-columns:1fr;grid-template-rows:220px 1fr}
   .bf-art::after{background:linear-gradient(180deg,transparent 30%,var(--bg1))}
@@ -613,9 +635,13 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
 
 <p class="hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> MENU · <kbd>1</kbd>~<kbd id="hint-n">6</kbd> STAGE</p>
 
-<nav class="dock" aria-label="프로젝트 바로 열기">
-  <button type="button" class="dock-toggle" id="dock-toggle" aria-controls="dock" aria-expanded="true" title="프로젝트 슬롯 숨기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lb">프로젝트 숨기기</span></button>
-  <div class="dock-slots" id="dock"><span class="lab">PARTY</span></div>
+<nav class="ring" id="ring" aria-label="프로젝트 바로 열기">
+  <span class="ring-orbit" aria-hidden="true"></span><span class="ring-orbit in" aria-hidden="true"></span>
+  <button type="button" class="ring-btn" id="ring-btn" aria-controls="dock" aria-expanded="true" title="프로젝트 닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <span class="lb">PROJECTS</span>
+  </button>
+  <div class="ring-items" id="dock"></div>
 </nav>
 
 <dialog id="modal" aria-labelledby="m-title"><div class="bf" id="m-wrap"></div></dialog>
@@ -672,17 +698,18 @@ $('.viewport').addEventListener('touchend', e => {
 }, { passive: true });
 
 
-/* 오른쪽 파티 슬롯 숨기기 / 열기 (상태는 이 브라우저에만 기억) */
-function setDock(open) {
-  $('.dock').classList.toggle('closed', !open);
-  const b = $('#dock-toggle');
+/* 오른쪽 가운데 원형 메뉴 열기 / 닫기 (바깥을 누르거나 Esc를 누르면 닫힘) */
+function setRing(open) {
+  $('#ring').classList.toggle('open', open);
+  const b = $('#ring-btn');
   b.setAttribute('aria-expanded', String(open));
-  b.title = open ? '프로젝트 슬롯 숨기기' : '프로젝트 슬롯 열기';
-  b.querySelector('.lb').textContent = open ? '프로젝트 숨기기' : '프로젝트 보기';
-  try { localStorage.setItem('pf-dock', open ? 'open' : 'closed'); } catch { /* 저장소 막힘 */ }
+  b.title = open ? '프로젝트 닫기' : '프로젝트 열기 (숫자키 1~6으로 바로 열기)';
+  b.querySelector('.lb').textContent = open ? 'CLOSE' : 'PROJECTS';
+  try { localStorage.setItem('pf-ring', open ? 'open' : 'closed'); } catch { /* 저장소 막힘 */ }
 }
-$('#dock-toggle').onclick = () => setDock($('.dock').classList.contains('closed'));
-try { if (localStorage.getItem('pf-dock') === 'closed') setDock(false); } catch { /* 저장소 막힘 */ }
+/* 기본은 열림. 버튼으로만 열고 닫고(메뉴를 옮기거나 프로젝트를 열어도 그대로), 고른 상태는 이 브라우저에 기억 */
+$('#ring-btn').onclick = e => { e.stopPropagation(); setRing(!$('#ring').classList.contains('open')); };
+{ let saved = null; try { saved = localStorage.getItem('pf-ring'); } catch { /* 저장소 막힘 */ } setRing(saved !== 'closed'); }
 
 /* 타이틀 화면: 세션마다 처음 한 번. 주소에 #절이 있거나 슬라이드 · 상세 문서에서 돌아오면 건너뜀 */
 (function titleScreen() {
@@ -878,15 +905,40 @@ function openProject(id) {
   setTimeout(() => openModal(id), moving ? 480 : 0);
 }
 
-/* 오른쪽 파티 슬롯 */
-function renderDock(list) {
-  $('#dock').insertAdjacentHTML('beforeend', list.map((p, i) => `
-    <button type="button" class="slot" data-id="${esc(p.id)}" aria-label="${i + 1}번 ${esc(p.title)} 브리핑 열기" title="숫자키 ${i + 1}">
-      <span class="im">${p.cover ? `<img src="${esc(PF.srcPath(p.id, p.cover))}" alt="">` : ''}<span class="n">${i + 1}</span></span>
-      <span class="tx"><b>${esc(p.title)}</b><span>${esc(kind(p))}</span></span>
-    </button>`).join(''));
-  $$('#dock .slot').forEach(b => b.onclick = () => openProject(b.dataset.id));
+/* 권장 인원 배지(레이드 권장 인원처럼): 사람 아이콘 n개 + 「n인」(개인 = 하늘색, 팀 = 붉은색). 인원은 data의 team.size */
+const PERSON = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.6" r="3.1" fill="currentColor"/><path d="M2.2 15c.3-3.6 2.7-5.6 5.8-5.6s5.5 2 5.8 5.6z" fill="currentColor"/></svg>';
+function partyBadge(p) {
+  const team = p.team?.type === 'team', n = parseInt(String(p.team?.size || '').replace(/\D/g, ''), 10) || (team ? 0 : 1);
+  if (!n) return '';
+  return `<span class="pt${team ? ' party' : ''}" title="${esc(kind(p))}"><span class="ic">${PERSON.repeat(Math.min(n, 4))}</span>${n}인</span>`;
 }
+
+/* 원형 메뉴의 프로젝트 카드: 가운데 버튼 왼쪽에 위 → 아래로 고르게, 가운데 카드일수록 왼쪽으로 나오는 호 모양 */
+function renderDock(list) {
+  $('#dock').innerHTML = list.map((p, i) => `
+    <button type="button" class="slot" data-id="${esc(p.id)}" style="--k:${i}" aria-label="스테이지 ${pad(i + 1)} ${esc(p.title)} 브리핑 열기" title="숫자키 ${i + 1}">
+      <span class="im">${p.cover ? `<img src="${esc(PF.srcPath(p.id, p.cover))}" alt="">` : ''}</span>
+      <span class="tx"><span class="top"><span class="stg">STAGE ${pad(i + 1)}</span>${partyBadge(p)}</span><b>${esc(p.title)}</b><span class="ds">${esc(metaOf(p, '장르') || kind(p))}</span></span>
+    </button>`).join('');
+  $$('#dock .slot').forEach(b => b.onclick = e => { e.stopPropagation(); openProject(b.dataset.id); });
+  layoutRing();
+}
+function layoutRing() {
+  const items = $$('#dock .slot'), n = items.length;
+  if (!n) return;
+  const head = $('.hud').offsetHeight, room = innerHeight - head - 40;
+  const step = n > 1 ? Math.max(74, Math.min(96, (room - 70) / (n - 1))) : 0;
+  const top = (n - 1) * step / 2;
+  const R = Math.round(top + 30);                          // 금색 점선 원 반지름: 맨 위 · 맨 아래 카드까지 원이 지나가게
+  $('#ring').style.setProperty('--R', R + 'px');
+  items.forEach((b, i) => {
+    const y = -top + i * step;
+    const x = -Math.sqrt(Math.max(0, R * R - y * y));     // 카드 가운데가 원 위에(원이 카드 한가운데를 지나감)
+    b.style.setProperty('--x', Math.round(x) + 'px');
+    b.style.setProperty('--y', Math.round(y) + 'px');
+  });
+}
+addEventListener('resize', layoutRing);
 
 /* 연락처: 프로젝트별 링크 · 복사 */
 function renderContactLinks(list) {
