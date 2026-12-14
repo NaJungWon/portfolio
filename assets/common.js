@@ -182,6 +182,19 @@ const PF = (() => {
     if (t) Object.entries(t).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
     return t;
   }
+  // [수강생 변경 12-14] 다이어그램(Mermaid) 색 — 포트폴리오 페이지의 남색 글자 · 파랑 테두리 · 금색 메모 (판은 낮 · 밤 모두 밝은 색이라 한 벌)
+  //   Mermaid 기본(연보라 칸 · 보라 테두리) 대신. 원문에 %%{init: {'theme': …}}%%가 있으면 그 그림은 그쪽이 이김
+  const MERMAID = { startOnLoad: false, theme: 'base', securityLevel: 'loose', fontFamily: 'Pretendard, sans-serif',
+    themeVariables: {
+      fontFamily: 'Pretendard, sans-serif', background: '#FFFFFF',
+      primaryColor: '#E8EEFA', primaryTextColor: '#141B33', primaryBorderColor: '#4E66A8', lineColor: '#4B5774', textColor: '#141B33',
+      secondaryColor: '#FFF1DC', secondaryBorderColor: '#E0A050', tertiaryColor: '#F4F6FB', tertiaryBorderColor: '#B9C2D6',
+      clusterBkg: '#F1F4FA', clusterBorder: '#B9C2D6', edgeLabelBackground: '#FFFFFF', titleColor: '#141B33',
+      noteBkgColor: '#FFF4D6', noteBorderColor: '#D9AE55', noteTextColor: '#3A1A00',
+      actorBkg: '#E8EEFA', actorBorder: '#4E66A8', actorTextColor: '#141B33', actorLineColor: '#8A94B4', signalColor: '#4B5774', signalTextColor: '#141B33',
+      labelBoxBkgColor: '#E8EEFA', labelBoxBorderColor: '#4E66A8', labelTextColor: '#141B33', loopTextColor: '#141B33', activationBkgColor: '#FFF1DC', activationBorderColor: '#E0A050',
+    } };
+  const mermaidConfig = (extra = {}) => ({ ...MERMAID, ...extra, themeVariables: { ...MERMAID.themeVariables, ...(extra.themeVariables || {}) } });
 
   // ── 안내 문구(옛 렌더러와 같은 글) ──
   const FILE_HELP = `<p>이 페이지는 <code>data/</code>와 프로젝트 문서를 불러와 그리기 때문에, 파일을 더블클릭해서는 열리지 않습니다.</p>
@@ -210,6 +223,6 @@ const PF = (() => {
   const { t, tab, label, load: loadStrings, report: stringsReport } = PFStr;
 
   return { esc, inline, isUrl, shortUrl, loadJSON, loadText, encodePath, srcPath, projectUrl, docUrl, siteBase, visibleUrl, metaValue, teamLabel,
-           slugger, normTitle, resolveHeading, keyOk, deckSceneFor, mdHtml, headingsOf, ICON, NEWTAB, link, markNewTab, themeTokens, applyTheme, contrast, hexRgb,
+           slugger, normTitle, resolveHeading, keyOk, deckSceneFor, mdHtml, headingsOf, ICON, NEWTAB, link, markNewTab, themeTokens, applyTheme, mermaidConfig, contrast, hexRgb,
            FILE_HELP, noDataHtml, isFile, notice, guardFileProtocol, noData, t, tab, label, loadStrings, stringsReport };
 })();
