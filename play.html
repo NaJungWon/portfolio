@@ -80,6 +80,12 @@ body.ls .stage{width:var(--game-w)}
 body.ls .side{max-width:340px;width:100%}
 body.ls .side.l{justify-self:end}
 body.pt main{grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);--phone-w:min(calc((var(--avail-h) - 28px) * 9 / 16 + 28px),48vw)}
+/* 넓은 창: 양옆 정보 칸(조작법 · 스테이지 정보)을 게임 화면 바로 옆, 세로 가운데에 (칸이 길면 그 안에서 스크롤) */
+@media (min-width:1201px){
+  body.ls .side,body.pt .side{align-self:center;max-height:100%}
+  body.ls .side.r,body.pt .side.r{justify-self:start}
+  body.pt .side.l{justify-self:end}
+}
 
 .stage{position:relative;min-width:0;min-height:0;container-type:size;display:grid;place-items:center}
 body.pt .stage{width:var(--phone-w)}
