@@ -51,7 +51,8 @@ html[data-mode="day"] .bg{background:radial-gradient(70% 60% at 85% 0%,#FFE7B0 0
 html[data-mode="day"] .bg img{opacity:.16}
 .bg .grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:48px 48px;
   mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent)}
-.bg .num{position:absolute;right:-1vw;bottom:-6vh;font-family:var(--en);font-weight:700;font-size:min(38vw,44vh);line-height:.8;letter-spacing:-.02em;color:transparent;
+/* 스테이지 번호: 왼쪽 위 빈 곳(위 띠 아래 · 왼쪽 정보 칸 위)에 — 오른쪽 아래는 정보 칸에 가려서 옮김 */
+.bg .num{position:absolute;left:24px;top:calc(var(--top) + 18px);font-family:var(--en);font-weight:700;font-size:min(11vw,15vh);line-height:.8;letter-spacing:-.02em;color:transparent;
   -webkit-text-stroke:1.5px rgba(var(--gold-rgb),.16)}
 
 /* 위 띠 */
@@ -85,6 +86,7 @@ body.pt main{grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);--ph
   body.ls .side,body.pt .side{align-self:center;max-height:100%}
   body.ls .side.r,body.pt .side.r{justify-self:start}
   body.pt .side.l{justify-self:end}
+  body.pt .side{width:100%;max-width:340px}   /* 칸 안 카드는 바깥 폭을 따르므로(container) 폭을 정해야 줄어들지 않음 */
 }
 
 .stage{position:relative;min-width:0;min-height:0;container-type:size;display:grid;place-items:center}
@@ -293,9 +295,10 @@ kbd.w{font-family:var(--ko);font-size:12px;font-weight:700}
       <a class="btn" href="doc.html?p=${encodeURIComponent(id)}">상세 문서</a>
       <a class="btn" href="project.html?p=${encodeURIComponent(id)}">슬라이드</a>
       ${PF.isUrl(video) ? `<a class="btn" href="${esc(video)}" target="_blank" rel="noopener">플레이 영상 ↗</a>` : ''}</div></section>`;
-  if (portrait) { $('#side-l').innerHTML = infoCard + notesCard; $('#side-r').innerHTML = keysCard + actCard; }
-  else if (matchMedia('(max-width:1200px)').matches) { $('#side-r').innerHTML = keysCard + infoCard + notesCard + actCard; }
-  else { $('#side-l').innerHTML = keysCard; $('#side-r').innerHTML = infoCard + notesCard + actCard; }
+  // 모든 게임 같은 자리: 왼쪽 = 스테이지 정보 · 웹에서 실행, 오른쪽 = 조작법 · 링크
+  //   가로 게임인데 창이 좁으면(왼쪽 칸을 숨기고 게임 아래 한 칸) 같은 순서로 합침
+  if (!portrait && matchMedia('(max-width:1200px)').matches) { $('#side-r').innerHTML = infoCard + notesCard + keysCard + actCard; }
+  else { $('#side-l').innerHTML = infoCard + notesCard; $('#side-r').innerHTML = keysCard + actCard; }
 
   const coverBg = cover ? `<img class="cv" src="${esc(cover)}" alt="">` : '';
   if (maint) {
