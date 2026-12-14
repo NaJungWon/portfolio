@@ -5,12 +5,15 @@
 //   - 버튼: 슬라이드는 아래 띠(nav.pf-hud), 상세 문서는 머리의 링크 줄(.head-nav)에 붙임.
 //     포트폴리오 페이지(index.html)는 오른쪽 위에 버튼이 html로 있고, 다크 색은 index.html의 CSS(:root[data-pf-theme="dark"])가 정함
 //   - 바꾼 뒤 PF.applyTheme()을 다시 불러 강조색 토큰(글자용 진하기 · 흰 글자 칠)을 새 바탕에 맞춤
+//   [12-14 변경] 포트폴리오 페이지(index.html) · 게임 실행(play.html)의 낮/밤을 따름: 같은 localStorage 'pf-mode'(day | night)를 읽고 씀
+//     낮 = 라이트, 밤 = 다크. 저장된 값이 없으면 포트폴리오 기본(밤)과 같이 다크. 다른 탭에서 바꾸면 열린 페이지도 바로 따라감
 (function () {
-  const KEY = 'pf-theme';
+  const KEY = 'pf-mode';                                               // 포트폴리오 · 게임 실행과 같은 열쇠 (예전 'pf-theme'은 쓰지 않음)
   const link = document.getElementById('pf-theme-dark');
   const fromUrl = new URLSearchParams(location.search).get('theme');
   const saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-  let mode = fromUrl === 'dark' || fromUrl === 'light' ? fromUrl : saved() === 'dark' ? 'dark' : 'light';
+  const fromSaved = () => (saved() === 'day' ? 'light' : 'dark');
+  let mode = fromUrl === 'dark' || fromUrl === 'light' ? fromUrl : fromSaved();
 
   function retint() {                                                  // 강조색 토큰을 지금 바탕에 맞춰 다시 계산(슬라이드 · 상세 문서만)
     if (!link) return;                                                 // 포트폴리오 페이지(index.html)는 자기 CSS 변수로 바뀜 — 테마 파일 · applyTheme을 쓰지 않음
@@ -34,10 +37,15 @@
   }
   function toggle() {
     apply(mode === 'dark' ? 'light' : 'dark');
-    try { localStorage.setItem(KEY, mode); } catch (e) { /* 저장 못 해도 이번 화면은 바뀜 */ }
+    try { localStorage.setItem(KEY, mode === 'light' ? 'day' : 'night'); } catch (e) { /* 저장 못 해도 이번 화면은 바뀜 */ }
     retint();
   }
   apply(mode);
+  window.addEventListener('storage', (e) => {                          // 다른 탭(포트폴리오 등)에서 낮/밤을 바꾸면 따라감 — 주소로 고정한 모드는 그대로
+    if (e.key !== KEY || fromUrl === 'dark' || fromUrl === 'light') return;
+    const m = fromSaved();
+    if (m !== mode) { apply(m); retint(); }
+  });
   if (link) link.addEventListener('load', retint);                     // 다크 파일이 페이지보다 늦게 도착해도 색 토큰을 다시 맞춤
 
   function bind(b) {                                                   // 버튼 하나에 한 번만 연결
