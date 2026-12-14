@@ -1,40 +1,45 @@
 /* ─────────────────────────────────────────────────────────────
-   다크 테마 (theme/theme-dark.css) — 2026-11-24
-   예전 슬라이드 · 상세 문서의 기본 테마(어두운 바탕 · profile.md 강조색 #2F6FEB → 보랏빛 그러데이션)를 그대로 옮긴 값입니다.
-   슬라이드 · 상세 문서의 [다크 모드] 버튼을 누르면 theme/theme.css(밝은 테마) 위에 이 파일이 덮여 씌워집니다.
+   다크 테마 (theme/theme-dark.css) — 2026-12-14
+   참고한 화면: 내 포트폴리오 페이지(index.html)의 「밤」 모드(기본) — 남색 밤하늘 바탕 · 유리 같은 남색 카드 · 금색 라벨 · 금색 그러데이션 배지
+   슬라이드 · 상세 문서가 밤이면 theme/theme.css(라이트) 위에 이 파일이 덮여 씌워집니다.
    손잡이(--t-*)만 씁니다 — 형식은 theme/theme.css와 같음(점검: python .claude/skills/portfolio-theme/check-theme.py theme/theme-dark.css)
    ───────────────────────────────────────────────────────────── */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.0/latin-700.css");   /* theme.css와 같은 영문 라벨 글꼴 */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.0/latin-800.css");
 
 :root {
-  /* ① 바탕과 글자 — 렌더러 기본값 */
+  /* ① 바탕과 글자 — 포트폴리오 밤의 --bg0 · 카드(--glass를 바탕 위에 칠한 색) · --text · --sub · --line */
   --t-scheme: dark;
-  --t-bg: #0A0A0D;
-  --t-surface: #131318;
-  --t-ink: #F4F4F6;
-  --t-body: #BDBDC7;
-  --t-muted: #9A9AA6;
-  --t-line: #24242C;
-  --t-line-2: #3D3D48;
+  --t-bg: #060A15;
+  --t-surface: #101830;
+  --t-ink: #E9EDF7;
+  --t-body: #C6CDE3;
+  --t-muted: #A3ADCB;
+  --t-line: #1D2742;
+  --t-line-2: #35416A;
 
-  /* ② 강조색 — profile.md 강조색과, 페이지가 거기서 만들던 짝 색(보라 쪽 50° · 95°) */
-  --t-accent: #2F6FEB;
-  --t-accent-2: #8C2FEB;
-  --t-accent-3: #EB2FBD;
+  /* ② 강조색 — 포트폴리오 밤의 금색(--gold #E8C77A · --gold-2 #F7E3AC · --grad 끝 #C9963F) */
+  --t-accent: #E8C77A;
+  --t-accent-2: #F7E3AC;
+  --t-accent-3: #C9963F;
+  /* ②-1 칠 — 버튼 · 배지 · 칩은 포트폴리오 밤처럼 금색 칠 위에 어두운 글자(--gold-ink) */
+  --t-fill: #E8C77A;
+  --t-on-accent: #1A1405;
 
-  /* ③ 모양 */
-  --t-radius: 20px;
+  /* ③ 모양 — 라이트와 같게(각진 카드 · 알약 태그) */
+  --t-radius: 4px;
   --t-pill: 999px;
-  --t-shadow: rgb(0 0 0 / .8);
+  --t-shadow: rgb(0 0 0 / .6);
 
-  /* ④ 영문 라벨 글꼴 — 밝은 테마와 같게(바꾸면 슬라이드 배치를 다시 재야 함) */
-  --t-display: 'Montserrat';
+  /* ④ 영문 라벨 글꼴 — 라이트와 같게(바꾸면 슬라이드 배치를 다시 재야 함) */
+  --t-display: 'Barlow Condensed';
 
-  /* ⑤ 효과 — 렌더러 기본값(2색 라벨 · 광채 배지 · 광채 바탕) */
-  --t-grad: linear-gradient(90deg, var(--accent-ink), var(--accent-2-ink));
-  --t-badge: linear-gradient(160deg, var(--accent-fill) 0%, var(--accent-2-fill) 62%, var(--accent-3) 130%);
-  --t-glow: 1;
+  /* ⑤ 효과 — 라벨은 단색 금색, 번호 배지는 포트폴리오의 금색 그러데이션, 밤하늘의 은은한 광채 */
+  --t-grad: linear-gradient(var(--accent-ink), var(--accent-ink));
+  --t-badge: linear-gradient(135deg, #F7E3AC 0%, #E8C77A 45%, #C9963F 100%);
+  --t-glow: .5;
   --t-mark: 1;
 
-  /* ⑥ 다이어그램 판 — 렌더러 기본(밝은 회청색 판). 밝은 테마의 값을 덮어쓰려고 적어 둠 */
-  --t-diagram: #F4F5FA;
+  /* ⑥ 다이어그램 판 — 어두운 바탕 위의 밝은 판(차가운 회청색). 라이트 값(흰색)을 덮어씀 */
+  --t-diagram: #EEF2FA;
 }

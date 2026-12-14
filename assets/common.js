@@ -151,11 +151,14 @@ const PF = (() => {
   }
   const DARK_BG = [10, 10, 13];                                           // 어두운 기본 바탕(--bg #0A0A0D)
   const isHex = (v) => /^#[0-9a-f]{6}$/i.test(v || '');
-  function themeTokens(hex, { bg, a2, a3 } = {}) {
+  function themeTokens(hex, { bg, a2, a3, fill, on } = {}) {
     if (!isHex(hex)) return null;
     const A = hexRgb(hex), WHITE = [255, 255, 255], BLACK = [0, 0, 0];
     const BG = isHex(bg) ? hexRgb(bg) : DARK_BG, far = contrast(BG, WHITE) >= contrast(BG, BLACK) ? WHITE : BLACK;
-    const fillOf = (c) => { let f = c; for (let t = 0; t <= 1 && contrast(f, WHITE) < 4.5; t += 0.02) f = mix(c, BLACK, t); return f; };   // 흰 글자를 올리는 칠(표 머리·배지·버튼)
+    // [수강생 변경 12-14] 칠 위 글자색(--t-on-accent, 기본 흰색)과 칠 색(--t-fill, 기본 강조색): 포트폴리오처럼 밝은 금색 · 주황 칠에 어두운 글자도 되게
+    const ON = isHex(on) ? hexRgb(on) : WHITE, AWAY = contrast(ON, WHITE) >= contrast(ON, BLACK) ? BLACK : WHITE;
+    const fillOf = (c) => { let f = c; for (let t = 0; t <= 1 && contrast(f, ON) < 4.5; t += 0.02) f = mix(c, AWAY, t); return f; };   // 칠 위 글자를 올리는 칠(표 머리·배지·버튼)
+    const F = isHex(fill) ? hexRgb(fill) : null;
     // 인쇄(흰 종이): 글자용 진한 강조색은 흰 바탕 6.5:1·옅은 칠 6:1 이상(작은 글자 4.5:1에 여유)
     const softP = mix(A, WHITE, 0.91), chipP = mix(A, WHITE, 0.82), midP = mix(A, WHITE, 0.45);
     let inkP = A;
@@ -165,8 +168,8 @@ const PF = (() => {
     const A2 = isHex(a2) ? hexRgb(a2) : hueShift(A, 50 * dir), A3 = isHex(a3) ? hexRgb(a3) : hueShift(A, 95 * dir);
     const soft = mix(A, BG, 0.84), chip = mix(A, BG, 0.72), mid = mix(A, BG, 0.35);
     const lift = (c) => { let x = c; for (let t = 0; t <= 1 && (contrast(x, BG) < 7 || contrast(x, soft) < 6); t += 0.02) x = mix(c, far, t); return x; };
-    const T = { '--accent': A, '--accent-ink': lift(A), '--accent-fill': fillOf(A), '--accent-soft': soft, '--accent-chip': chip, '--accent-mid': mid,
-                '--accent-2': A2, '--accent-2-ink': lift(A2), '--accent-2-fill': fillOf(A2), '--accent-3': A3,
+    const T = { '--accent': A, '--accent-ink': lift(A), '--accent-fill': fillOf(F || A), '--accent-soft': soft, '--accent-chip': chip, '--accent-mid': mid,
+                '--accent-2': A2, '--accent-2-ink': lift(A2), '--accent-2-fill': fillOf(F || A2), '--accent-3': A3, '--on-accent': ON,
                 '--accent-ink-p': inkP, '--accent-fill-p': contrast(A, WHITE) >= 4.5 ? A : inkP, '--accent-soft-p': softP, '--accent-chip-p': chipP, '--accent-mid-p': midP };
     return Object.fromEntries(Object.entries(T).map(([k, v]) => [k, rgbHex(v)]));
   }
@@ -174,7 +177,8 @@ const PF = (() => {
   const themeVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   function applyTheme(hex) {
     const accent = themeVar('--t-accent');
-    const t = themeTokens(isHex(accent) ? accent : hex, { bg: themeVar('--t-bg'), a2: themeVar('--t-accent-2'), a3: themeVar('--t-accent-3') });
+    const t = themeTokens(isHex(accent) ? accent : hex, { bg: themeVar('--t-bg'), a2: themeVar('--t-accent-2'), a3: themeVar('--t-accent-3'),
+                                                          fill: themeVar('--t-fill'), on: themeVar('--t-on-accent') });
     if (t) Object.entries(t).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
     return t;
   }

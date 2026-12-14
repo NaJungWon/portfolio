@@ -20,7 +20,7 @@ FONTS = {
     'Playfair Display': 'playfair-display', 'Nunito': 'nunito', 'JetBrains Mono': 'jetbrains-mono', 'Pretendard': None,
 }
 COLOR_KEYS = ['bg', 'surface', 'ink', 'body', 'muted', 'line', 'line-2']
-OPTIONAL_COLORS = ['accent', 'accent-2', 'accent-3', 'faint', 'code-bg', 'diagram']
+OPTIONAL_COLORS = ['accent', 'accent-2', 'accent-3', 'faint', 'code-bg', 'diagram', 'fill', 'on-accent']   # fill · on-accent: [수강생 변경 12-14] 칠 색 · 칠 위 글자색
 KNOWN = set(COLOR_KEYS + OPTIONAL_COLORS + ['scheme', 'radius', 'pill', 'shadow', 'display', 'grad', 'badge', 'glow', 'mark'])
 DEFAULT = {'bg': '#0A0A0D', 'surface': '#131318', 'ink': '#F4F4F6', 'body': '#BDBDC7', 'muted': '#9A9AA6', 'line': '#24242C', 'line-2': '#3D3D48'}
 

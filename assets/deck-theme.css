@@ -79,7 +79,7 @@ a.chip:hover { background: var(--accent-chip); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * .9); }
 .labelchip { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: color-mix(in srgb, var(--ink) 22%, var(--bg)); color: var(--ink);
              border-radius: calc(var(--radius) * .5); padding: 8px 12px; font-size: 14px; font-weight: 700; line-height: 1.35; }
-.labelchip.accent { background: var(--accent-fill); color: #fff; }
+.labelchip.accent { background: var(--accent-fill); color: var(--on-accent, #fff); }
 .labelchip.ok { background: var(--ok); color: #fff; }
 .arrow { color: var(--accent-ink); font-size: 24px; font-weight: 800; line-height: 1; }
 .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 calc(var(--radius) * .6) calc(var(--radius) * .6) 0; padding: 12px 18px; }
@@ -89,9 +89,9 @@ a.chip:hover { background: var(--accent-chip); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
 .tags li { font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: var(--pill); background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }   /* 테두리 대신 안쪽 그림자(크기 그대로) */
 .badge { display: inline-block; white-space: nowrap; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: var(--pill); border: 1.5px solid var(--line-2); color: var(--ink); background: transparent; }
-.badge.team { background: var(--accent-fill); color: #fff; border-color: var(--accent-fill); }
+.badge.team { background: var(--accent-fill); color: var(--on-accent, #fff); border-color: var(--accent-fill); }
 .url { font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; word-break: break-all; }
-.ph { display: grid; place-items: center; width: 100%; height: 100%; font-size: 44px; font-weight: 800; color: #fff; background: var(--glow); }
+.ph { display: grid; place-items: center; width: 100%; height: 100%; font-size: 44px; font-weight: 800; color: var(--on-accent, #fff); background: var(--glow); }
 .media { background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * .6); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .media img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .pf-doclink { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; font-weight: 700; color: var(--accent-ink); text-decoration: none; }
@@ -99,7 +99,7 @@ a.chip:hover { background: var(--accent-chip); }
 .pf-doclink:hover .t { text-decoration: underline; }
 .btnlink { display: inline-flex; align-items: center; gap: 2px; padding: 7px 14px; border-radius: var(--pill); border: 1.5px solid var(--accent-fill); color: var(--accent-ink);
            font-size: 15px; font-weight: 800; text-decoration: none; background: transparent; white-space: nowrap; }
-.btnlink.primary { background: var(--accent-fill); color: #fff; }
+.btnlink.primary { background: var(--accent-fill); color: var(--on-accent, #fff); }
 table.mini { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; table-layout: fixed; background: var(--paper); }
 table.mini th { background: var(--th); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); font-weight: 700; text-align: left; padding: 9px 14px; font-size: 14px; }   /* 머리 밑줄은 안쪽 그림자(크기 그대로) */
 table.mini td { padding: 9px 14px; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: top; overflow-wrap: anywhere; }
@@ -125,7 +125,7 @@ table.kv td.role { color: var(--accent-ink); font-weight: 800; }
 .toc-lb { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin-bottom: 8px !important; }
 .toc-list { list-style: none; display: grid; gap: 0; }
 .toc-list a { display: flex; align-items: center; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.toc-list .n { width: 40px; height: 40px; border-radius: calc(var(--radius) * .6); background: var(--glow); color: #fff; display: flex; align-items: center; justify-content: center;
+.toc-list .n { width: 40px; height: 40px; border-radius: calc(var(--radius) * .6); background: var(--glow); color: var(--on-accent, #fff); display: flex; align-items: center; justify-content: center;
                font-family: var(--display); font-weight: 800; font-size: 16px; flex: none; font-variant-numeric: lining-nums tabular-nums; }
 .toc-list .tx { flex: 1; min-width: 0; }
 .toc-list .t { display: block; font-size: 20px; font-weight: 800; line-height: 1.3; }
@@ -268,7 +268,7 @@ table.md-table img { max-height: 120px; max-width: 100%; height: auto; }   /* wi
 .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ncard { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * .7); align-items: start; }
 .ncard.nonum { grid-template-columns: minmax(0, 1fr); }
-.ncard .num { width: 26px; height: 26px; border-radius: 50%; background: var(--glow); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.ncard .num { width: 26px; height: 26px; border-radius: 50%; background: var(--glow); color: var(--on-accent, #fff); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
 .ncard .lb { display: block; font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--accent-ink); margin-bottom: 3px; }
 .ncard p { font-size: 16px; line-height: 1.58; color: var(--ink); white-space: pre-line; }   /* pre-line: 카드 글 안 줄바꿈을 그대로 — 아이콘 설명 목록 등 */
 .dk-text .ncard p { font-size: 17px; }
@@ -278,7 +278,7 @@ table.md-table img { max-height: 120px; max-width: 100%; height: auto; }   /* wi
 .flow.row { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
 .fstep { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * .7); }
 .fstep .labelchip { align-self: flex-start; padding: 4px 11px; font-size: 13px; }
-.fstep .labelchip.accent { background: var(--accent-fill); color: #fff; }
+.fstep .labelchip.accent { background: var(--accent-fill); color: var(--on-accent, #fff); }
 .fstep .labelchip.ok { background: var(--ok); color: #fff; }
 .fstep p { font-size: 15px; line-height: 1.58; color: var(--ink); }
 .fstep.res { background: color-mix(in srgb, var(--ok) 16%, var(--card)); border-color: color-mix(in srgb, var(--ok) 50%, var(--card)); }

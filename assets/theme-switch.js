@@ -26,14 +26,22 @@
     document.documentElement.dataset.pfTheme = m;
     document.querySelectorAll('[data-pf-theme-btn]').forEach(label);
   }
+  // [12-14] 버튼 = 포트폴리오의 [낮/밤] 버튼과 같은 모양: 지금 모드를 달(밤) · 해(낮) 아이콘과 「밤 NIGHT / 낮 DAY」로 보여 주고, 누르면 반대로
+  const ICON = {
+    night: '<svg viewBox="0 0 24 24" fill="#B9C8FF" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>',
+    day: '<svg viewBox="0 0 24 24" fill="none" stroke="#F2A422" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em"><circle cx="12" cy="12" r="4.2" fill="#F2A422"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
+  };
+  const EN = 'style="font-family:var(--t-display,inherit);font-size:.78em;letter-spacing:.14em;opacity:.7;margin-left:.35em"';
   function label(b) {
     const dark = mode === 'dark';
     b.setAttribute('aria-pressed', String(dark));
-    b.title = dark ? '밝은 테마(포트폴리오 색)로 바꾸기' : '다크 테마로 바꾸기';
+    b.title = dark ? '낮으로 바꾸기' : '밤으로 바꾸기';
+    b.setAttribute('aria-label', b.title);
+    const icon = dark ? ICON.night : ICON.day, ko = dark ? '밤' : '낮', en = dark ? 'NIGHT' : 'DAY';
     const l = b.querySelector('.l'), s = b.querySelector('.s');
-    if (l) l.textContent = dark ? '라이트 모드' : '다크 모드';
-    if (s) s.textContent = dark ? '라이트' : '다크';
-    if (!l && !s) b.textContent = dark ? '☀ 라이트 모드' : '☾ 다크 모드';
+    if (l) l.innerHTML = `${icon}${ko}<span ${EN}>${en}</span>`;   // 슬라이드 아래 띠: 넓을 때
+    if (s) s.innerHTML = `${icon}${ko}`;                             //               좁을 때
+    if (!l && !s) b.innerHTML = `${icon}${ko}<span ${EN}>${en}</span>`;   // 상세 문서 머리
   }
   function toggle() {
     apply(mode === 'dark' ? 'light' : 'dark');
