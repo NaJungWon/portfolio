@@ -2,7 +2,7 @@
   "_설명": "게임 실행(웹 플레이) 설정. 키 = src/ 폴더 이름. \"maintenance\" = 점검 중(연결 불가 연출). 객체면 screen = 게임 화면 비율(\"16:9\" 가로 · \"9:16\" 세로), controls = [입력, 하는 일](프로젝트 문서의 조작 표에서), notes = 웹 빌드에서 PC와 다른 점, release = 빌드한 GitHub 릴리스 태그, url = 다른 주소에서 실행할 때만. play/<폴더>/index.html(Unity WebGL 빌드)이 있으면 play.html에서 실행하고, 없으면 「웹 빌드 준비 중」으로 잠깁니다.",
   "01-project3d": {
     "screen": "16:9",
-    "release": "v1.0.0",
+    "release": "v1.1.0",
     "controls": [
       ["WASD · 방향키", "이동"],
       ["마우스", "시점 돌리기"],
