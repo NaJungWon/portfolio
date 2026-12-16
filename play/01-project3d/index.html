@@ -22,16 +22,16 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   var buildUrl = "Build";
   var config = {
     onQuit: function () { try { parent.postMessage({ pfQuit: true }, "*"); } catch (e) {} },
-    dataUrl: buildUrl + "/WebGL.data.unityweb?v=1.1.0",
-    frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=1.1.0",
-    codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=1.1.0",
+    dataUrl: buildUrl + "/WebGL.data.unityweb?v=1.1.0-3",
+    frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=1.1.0-3",
+    codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=1.1.0-3",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
     productName: "Dragon Slayer 2",
-    productVersion: "1.0.0",
+    productVersion: "1.1.0",
   };
     // [포트폴리오] 데이터 파일이 GitHub 제한(100MB)을 넘어 조각으로 나눠 둠 → 받아서 이어 붙인 뒤 실행
-  var pfParts = ["Build/WebGL.data.unityweb.part1?v=1.1.0", "Build/WebGL.data.unityweb.part2?v=1.1.0"], pfTotal = 153826202;
+  var pfParts = ["Build/WebGL.data.unityweb.part1?v=1.1.0-3", "Build/WebGL.data.unityweb.part2?v=1.1.0-3"], pfTotal = 153822923;
   async function pfJoin() {
     var fill = document.getElementById("fill"), got = 0, blobs = [];
     for (var i = 0; i < pfParts.length; i++) {
@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   }
   var canvas = document.querySelector("#unity-canvas");
   var script = document.createElement("script");
-  script.src = buildUrl + "/WebGL.loader.js?v=1.1.0";
+  script.src = buildUrl + "/WebGL.loader.js?v=1.1.0-3";
   script.onload = async function () {
     try { await pfJoin(); } catch (e) { document.getElementById("ld").textContent = "ERROR: " + e.message; return; }
     createUnityInstance(canvas, config, function (p) {
